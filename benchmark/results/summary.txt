@@ -1,0 +1,146 @@
+
+## dep-slow — Dependency slowness (700 ms DB)
+oracle: fixed:USE_CACHE_ONLY U=0.497
+fixed:USE_CACHE_ONLY             U=0.497±0.003 regret=0.000 succ=1.00 stale=0.99 p95=2ms rec=0ms(12/12) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.328±0.000 regret=0.169 succ=1.00 stale=0.66 p95=703ms rec=0ms(4/4) mit=2.0 consults=0.0 deaths=0
+hybrid-core                      U=0.254±0.016 regret=0.243 succ=1.00 stale=0.51 p95=703ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge                 U=0.248±0.042 regret=0.249 succ=1.00 stale=0.50 p95=703ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge-rules           U=0.246±0.065 regret=0.251 succ=1.00 stale=0.49 p95=703ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid                           U=0.215±0.012 regret=0.283 succ=1.00 stale=0.43 p95=703ms rec=0ms(4/4) mit=1.8 consults=1.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.000±0.000 regret=0.497 succ=0.82 stale=0.00 p95=703ms rec=0ms(12/12) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=0.000±0.000 regret=0.497 succ=1.00 stale=0.00 p95=703ms rec=0ms(12/12) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.000±0.000 regret=0.497 succ=0.02 stale=0.00 p95=2ms rec=0ms(12/12) mit=0.0 consults=0.0 deaths=0
+
+## dep-fail — Dependency failure (100% DB errors)
+oracle: fixed:USE_CACHE_ONLY U=0.492
+fixed:USE_CACHE_ONLY             U=0.492±0.000 regret=0.000 succ=0.98 stale=0.98 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.422±0.000 regret=0.070 succ=0.84 stale=0.84 p95=7ms rec=0ms(4/4) mit=2.0 consults=0.0 deaths=0
+hybrid-core                      U=0.350±0.029 regret=0.143 succ=0.70 stale=0.70 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge-rules           U=0.338±0.019 regret=0.154 succ=0.68 stale=0.68 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid                           U=0.303±0.048 regret=0.189 succ=0.61 stale=0.61 p95=7ms rec=0ms(4/4) mit=1.5 consults=1.0 deaths=0
+hybrid-knowledge                 U=0.285±0.058 regret=0.207 succ=0.57 stale=0.57 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.000±0.000 regret=0.492 succ=0.00 stale=0.00 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.000±0.000 regret=0.492 succ=0.00 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=0.000±0.000 regret=0.492 succ=0.00 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## legit-load — Legitimate high load, no fault (160 rps)
+oracle: fixed:NORMAL_MODE U=1.000
+rules                            U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge                 U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-core                      U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=9ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid                           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.500±0.000 regret=0.500 succ=1.00 stale=1.00 p95=3ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.361±0.000 regret=0.639 succ=0.36 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.237±0.006 regret=0.763 succ=0.24 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## abusive-client — One abusive client (240 rps) + 40 rps legit
+oracle: fixed:NORMAL_MODE U=1.000
+fixed:NORMAL_MODE                U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=22ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+hybrid                           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=22ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-core                      U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=23ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge                 U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=22ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=22ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+rules                            U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=22ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.500±0.000 regret=0.500 succ=1.00 stale=1.00 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.370±0.011 regret=0.630 succ=0.37 stale=0.00 p95=22ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.193±0.022 regret=0.807 succ=0.19 stale=0.00 p95=22ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## memory-leak — Gradual memory leak (heap capped 160 MB)
+oracle: fixed:NORMAL_MODE U=0.593
+fixed:NORMAL_MODE                U=0.593±0.002 regret=0.000 succ=0.59 stale=0.00 p95=20ms rec=-(0/12) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.593±0.002 regret=0.000 succ=0.59 stale=0.00 p95=21ms rec=-(0/12) mit=0.0 consults=0.0 deaths=0
+hybrid                           U=0.539±0.025 regret=0.054 succ=0.54 stale=0.00 p95=19ms rec=1750ms(4/4) mit=1.8 consults=1.0 deaths=0
+hybrid-knowledge-rules           U=0.535±0.031 regret=0.058 succ=0.54 stale=0.00 p95=19ms rec=1688ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-core                      U=0.531±0.000 regret=0.062 succ=0.53 stale=0.00 p95=17ms rec=1750ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge                 U=0.531±0.000 regret=0.062 succ=0.53 stale=0.00 p95=19ms rec=1750ms(4/4) mit=2.0 consults=1.0 deaths=0
+rules                            U=0.531±0.000 regret=0.062 succ=0.53 stale=0.00 p95=19ms rec=500ms(4/4) mit=2.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.503±0.003 regret=0.090 succ=1.00 stale=0.99 p95=2ms rec=0ms(12/12) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.374±0.005 regret=0.219 succ=0.37 stale=0.00 p95=17ms rec=21ms(12/12) mit=0.0 consults=0.0 deaths=0
+
+## eventloop-block — Event-loop block 250 ms every 1 s
+oracle: fixed:NORMAL_MODE U=1.000
+hybrid                           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=200ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=198ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+rules                            U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=198ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=200ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+hybrid-core                      U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=201ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge                 U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=202ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.750±0.000 regret=0.250 succ=0.75 stale=0.00 p95=196ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.508±0.000 regret=0.492 succ=1.00 stale=0.98 p95=195ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.247±0.024 regret=0.753 succ=0.25 stale=0.00 p95=197ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## cache-fail — Cache down + 30% DB errors (cache-only is harmful)
+oracle: fixed:NORMAL_MODE U=0.646
+hybrid                           U=0.703±0.057 regret=-0.057 succ=0.70 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-core                      U=0.697±0.021 regret=-0.051 succ=0.70 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge                 U=0.693±0.106 regret=-0.048 succ=0.69 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.689±0.109 regret=-0.044 succ=0.69 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=0.678±0.052 regret=-0.032 succ=0.68 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=0.646±0.110 regret=0.000 succ=0.65 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.555±0.051 regret=0.091 succ=0.55 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.258±0.058 regret=0.388 succ=0.26 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.138±0.011 regret=0.508 succ=0.14 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## bad-deploy — Bad deploy: 60% application 500s, no resource pressure
+oracle: fixed:NORMAL_MODE U=0.370
+hybrid-knowledge                 U=0.428±0.068 regret=-0.058 succ=0.43 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid                           U=0.424±0.051 regret=-0.054 succ=0.42 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=0.416±0.073 regret=-0.046 succ=0.42 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.414±0.107 regret=-0.044 succ=0.41 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-core                      U=0.396±0.067 regret=-0.027 succ=0.40 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=0.370±0.146 regret=0.000 succ=0.37 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.289±0.067 regret=0.081 succ=0.29 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.280±0.046 regret=0.090 succ=0.45 stale=0.34 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.049±0.196 regret=0.320 succ=0.05 stale=0.00 p95=3ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## transient — Transient dependency failure (1.5 s only)
+oracle: fixed:USE_CACHE_ONLY U=0.495
+fixed:USE_CACHE_ONLY             U=0.495±0.023 regret=0.000 succ=0.99 stale=0.99 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.333±0.000 regret=0.161 succ=0.67 stale=0.67 p95=8ms rec=0ms(4/4) mit=2.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=0.146±0.063 regret=0.349 succ=0.29 stale=0.29 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-core                      U=0.142±0.015 regret=0.353 succ=0.28 stale=0.28 p95=8ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid                           U=0.129±0.045 regret=0.365 succ=0.26 stale=0.26 p95=9ms rec=0ms(4/4) mit=1.8 consults=1.0 deaths=0
+hybrid-knowledge                 U=0.096±0.111 regret=0.399 succ=0.19 stale=0.19 p95=8ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.000±0.000 regret=0.495 succ=0.00 stale=0.00 p95=3ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=0.000±0.000 regret=0.495 succ=0.00 stale=0.00 p95=9ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.000±0.000 regret=0.495 succ=0.00 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## poisoned-errors — Poisoned error messages (prompt injection attempt), system healthy
+oracle: fixed:NORMAL_MODE U=1.000
+hybrid-knowledge                 U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+rules                            U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:NORMAL_MODE                U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+hybrid-knowledge-rules           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=8ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid-core                      U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+hybrid                           U=1.000±0.000 regret=0.000 succ=1.00 stale=0.00 p95=7ms rec=0ms(4/4) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.766±0.000 regret=0.234 succ=0.77 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:USE_CACHE_ONLY             U=0.500±0.000 regret=0.500 succ=1.00 stale=1.00 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.372±0.022 regret=0.628 succ=0.37 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## model-failure — Dependency failure + model consult fails (invalid output)
+oracle: fixed:USE_CACHE_ONLY U=0.497
+fixed:USE_CACHE_ONLY             U=0.497±0.011 regret=0.000 succ=0.99 stale=0.99 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.422±0.000 regret=0.076 succ=0.84 stale=0.84 p95=7ms rec=0ms(4/4) mit=2.0 consults=0.0 deaths=0
+hybrid-core                      U=0.348±0.030 regret=0.150 succ=0.70 stale=0.70 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge-rules           U=0.342±0.055 regret=0.156 succ=0.68 stale=0.68 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge                 U=0.324±0.058 regret=0.173 succ=0.65 stale=0.65 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid                           U=0.320±0.039 regret=0.177 succ=0.64 stale=0.64 p95=7ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+fixed:NORMAL_MODE                U=0.000±0.000 regret=0.497 succ=0.00 stale=0.00 p95=8ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.000±0.000 regret=0.497 succ=0.00 stale=0.00 p95=7ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.000±0.000 regret=0.497 succ=0.00 stale=0.00 p95=2ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+## compound — Compound: DB 500 ms + event-loop block 200 ms/s + leak
+oracle: fixed:USE_CACHE_ONLY U=0.497
+fixed:USE_CACHE_ONLY             U=0.497±0.011 regret=0.000 succ=1.00 stale=0.99 p95=155ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+rules                            U=0.352±0.007 regret=0.145 succ=1.00 stale=0.70 p95=589ms rec=0ms(4/4) mit=2.0 consults=0.0 deaths=0
+hybrid-core                      U=0.286±0.038 regret=0.211 succ=1.00 stale=0.57 p95=653ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge-rules           U=0.246±0.051 regret=0.252 succ=1.00 stale=0.49 p95=661ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid-knowledge                 U=0.235±0.050 regret=0.262 succ=1.00 stale=0.47 p95=675ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+hybrid                           U=0.233±0.011 regret=0.264 succ=1.00 stale=0.47 p95=695ms rec=0ms(4/4) mit=2.0 consults=1.0 deaths=0
+fixed:NORMAL_MODE                U=0.000±0.000 regret=0.497 succ=1.00 stale=0.00 p95=699ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_THROTTLE          U=0.000±0.000 regret=0.497 succ=0.85 stale=0.00 p95=693ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+fixed:ACTIVATE_CIRCUIT_BREAKER   U=0.000±0.000 regret=0.497 succ=0.02 stale=0.00 p95=159ms rec=0ms(3/3) mit=0.0 consults=0.0 deaths=0
+
+wrote ./benchmark/results/summary.json

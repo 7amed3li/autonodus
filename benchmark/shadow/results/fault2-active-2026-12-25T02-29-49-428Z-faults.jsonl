@@ -1,0 +1,8 @@
+{"t":1798166044466,"fault":"eventloop","blockMs":300,"periodMs":1000,"on":true}
+{"t":1798166084484,"fault":"eventloop","blockMs":300,"periodMs":1000,"on":false}
+{"t":1798166109487,"fault":"memory","mbPerSec":10,"capMB":330,"on":true}
+{"t":1798166149575,"fault":"memory","mbPerSec":10,"capMB":330,"on":false}
+{"t":1798166174785,"fault":"store-slow","leads":30000,"on":true}
+{"t":1798166214874,"fault":"store-slow","leads":30000,"on":false}
+{"t":1798166239893,"fault":"store-fail","on":true}
+{"t":1798166279897,"fault":"store-fail","on":false}

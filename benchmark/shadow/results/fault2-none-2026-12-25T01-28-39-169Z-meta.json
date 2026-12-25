@@ -1,0 +1,98 @@
+{
+  "kind": "fault2",
+  "arm": "none",
+  "startedAt": "2026-12-25T01:28:41.520Z",
+  "node": "v24.22.1",
+  "git": {
+    "head": "0f8dbe8573d8bddb006a248c3a6e73e36e7166f7",
+    "dirty": true
+  },
+  "loadavgStart": [
+    0.25,
+    0.4,
+    0.5
+  ],
+  "clinicDir": "~/workspace/clinic-whatsapp-assistant",
+  "outPrefix": "./benchmark/shadow/results/fault2-none-2026-12-25T01-28-39-169Z",
+  "explicit": true,
+  "depSlowMs": 250,
+  "storeLeads": 30000,
+  "finalState": null,
+  "loadavgEnd": [
+    0.78,
+    0.49,
+    0.48
+  ],
+  "droppedByLoadgen": 0,
+  "timeline": [
+    {
+      "phase": "healthy",
+      "t0": 1798162136724,
+      "t1": 1798162181724,
+      "fault": null
+    },
+    {
+      "phase": "legit-load",
+      "t0": 1798162181725,
+      "t1": 1798162221725,
+      "fault": null
+    },
+    {
+      "phase": "recovery-after-legit-load",
+      "t0": 1798162221725,
+      "t1": 1798162246725,
+      "fault": null
+    },
+    {
+      "phase": "abusive-client",
+      "t0": 1798162246725,
+      "t1": 1798162286726,
+      "fault": null
+    },
+    {
+      "phase": "drain-after-abusive-client",
+      "t0": 1798162286728,
+      "t1": 1798162348729,
+      "fault": null
+    },
+    {
+      "phase": "recovery-after-abusive-client",
+      "t0": 1798162348730,
+      "t1": 1798162373729,
+      "fault": null
+    },
+    {
+      "phase": "eventloop-block",
+      "t0": 1798162373730,
+      "t1": 1798162413740,
+      "fault": {
+        "fault": "eventloop",
+        "blockMs": 300,
+        "periodMs": 1000
+      }
+    },
+    {
+      "phase": "recovery-after-eventloop-block",
+      "t0": 1798162413740,
+      "t1": 1798162438740,
+      "fault": null
+    },
+    {
+      "phase": "memory-pressure",
+      "t0": 1798162438740,
+      "t1": 1798162478924,
+      "fault": {
+        "fault": "memory",
+        "mbPerSec": 10,
+        "capMB": 330
+      }
+    },
+    {
+      "phase": "recovery-after-memory-pressure",
+      "t0": 1798162478926,
+      "t1": 1798162503926,
+      "fault": null
+    }
+  ],
+  "hostExitCode": "killed"
+}

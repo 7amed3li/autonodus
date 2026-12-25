@@ -1,0 +1,276 @@
+{
+  "generatedAt": "2026-12-24T00:56:30.755Z",
+  "protocol": "benchmark/PREDICTION_PROTOCOL.md",
+  "synthetic": true,
+  "shadowOnly": true,
+  "actionsExecuted": 0,
+  "durationSec": 10.2,
+  "splits": {
+    "trainTraces": 240,
+    "validationTraces": 120,
+    "testTraces": 240
+  },
+  "weights": {
+    "memory": [
+      -1.6278408391641823,
+      1.525499352384627,
+      0.9996288465210758,
+      1.7621060968386433,
+      0.4788580112850308,
+      -0.07646220376017723
+    ],
+    "dependency": [
+      -1.792713507061992,
+      1.2975101704365715,
+      1.097403222769557,
+      1.6576845960031081,
+      0.48164216467472476,
+      -0.1721945336087485
+    ],
+    "saturation": [
+      -1.8329370212649223,
+      1.6317536985588557,
+      0.8152039716723029,
+      1.652010586271067,
+      0.4911670542791423,
+      0.14706301783013934
+    ]
+  },
+  "platt": {
+    "memory": {
+      "a": 1.238149645153144,
+      "b": 0.47335283228807407
+    },
+    "dependency": {
+      "a": 1.2000693104312383,
+      "b": 0.3588423843815422
+    },
+    "saturation": {
+      "a": 1.1997678913152994,
+      "b": 0.37394333272553903
+    }
+  },
+  "tunedThreshold": 0.3,
+  "persistenceSec": 1,
+  "ewmaAlpha": 0.3,
+  "ewmaLimitScale": 0.9,
+  "iteration": 2,
+  "v1Preserved": "benchmark/results/prediction-shadow-v1.json",
+  "test": {
+    "rules": {
+      "traces": 240,
+      "events": 120,
+      "detected": 120,
+      "recall": 1,
+      "missed": 0,
+      "falseAlerts": 0,
+      "falseAlertsPerHour": 0,
+      "medianLeadSec": 0,
+      "p10LeadSec": 0,
+      "meanRegret": 1
+    },
+    "ewma": {
+      "traces": 240,
+      "events": 120,
+      "detected": 120,
+      "recall": 1,
+      "missed": 0,
+      "falseAlerts": 11,
+      "falseAlertsPerHour": 0.55,
+      "medianLeadSec": 30,
+      "p10LeadSec": 10,
+      "meanRegret": 0.2863888888888889
+    },
+    "predictor": {
+      "traces": 240,
+      "events": 120,
+      "detected": 120,
+      "recall": 1,
+      "missed": 0,
+      "falseAlerts": 60,
+      "falseAlertsPerHour": 3,
+      "medianLeadSec": 28,
+      "p10LeadSec": 7,
+      "meanRegret": 0.4797222222222222
+    },
+    "predictorTuned": {
+      "traces": 240,
+      "events": 120,
+      "detected": 120,
+      "recall": 1,
+      "missed": 0,
+      "falseAlerts": 68,
+      "falseAlertsPerHour": 3.4,
+      "medianLeadSec": 42,
+      "p10LeadSec": 26,
+      "meanRegret": 0.33083333333333337
+    }
+  },
+  "byFamily": {
+    "memory-leak": {
+      "rules": {
+        "meanRegret": 2,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0.6555555555555556,
+        "falseAlerts": 8,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 0.024444444444444442,
+        "falseAlerts": 0,
+        "missed": 0
+      }
+    },
+    "dependency-ramp": {
+      "rules": {
+        "meanRegret": 2,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 1.1888888888888887,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 0.25333333333333335,
+        "falseAlerts": 0,
+        "missed": 0
+      }
+    },
+    "saturation-ramp": {
+      "rules": {
+        "meanRegret": 2,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0.21111111111111114,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 1.4666666666666663,
+        "falseAlerts": 0,
+        "missed": 0
+      }
+    },
+    "compound": {
+      "rules": {
+        "meanRegret": 2,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0.23555555555555557,
+        "falseAlerts": 3,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 0.09333333333333334,
+        "falseAlerts": 0,
+        "missed": 0
+      }
+    },
+    "seasonal-healthy": {
+      "rules": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      }
+    },
+    "step-healthy": {
+      "rules": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 1,
+        "falseAlerts": 30,
+        "missed": 0
+      }
+    },
+    "transient-healthy": {
+      "rules": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 1,
+        "falseAlerts": 30,
+        "missed": 0
+      }
+    },
+    "partial-healthy": {
+      "rules": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "ewma": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      },
+      "predictor": {
+        "meanRegret": 0,
+        "falseAlerts": 0,
+        "missed": 0
+      }
+    }
+  },
+  "calibration": {
+    "samples": 10203,
+    "baseRate": 0.14113496030579242,
+    "brier": 0.06918376871348542,
+    "baseRateBrier": 0.12121588328519368,
+    "ece": 0.0771164059047604
+  },
+  "regretDiffPredictorMinusEwma": {
+    "mean": 0.1933333333333334,
+    "ci95": [
+      0.0786111111111111,
+      0.3091666666666667
+    ]
+  },
+  "regretDiffPredictorMinusRules": {
+    "mean": -0.5202777777777776,
+    "ci95": [
+      -0.6652777777777777,
+      -0.371111111111111
+    ]
+  },
+  "acceptance": {
+    "regretBelowBoth": false,
+    "ciExcludesZeroVsEwma": false,
+    "falseAlertsWithin25PctOfEwma": false,
+    "medianLeadAtLeast10": true,
+    "brierBelowBaseRate": true,
+    "pass": false
+  }
+}

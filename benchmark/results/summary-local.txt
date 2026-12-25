@@ -1,0 +1,43 @@
+transient          llm-zero-shot  U= 0.000 regret= 0.500 n= 3
+compound           llm-few-shot   U= 0.000 regret= 0.441 n= 3
+cache-fail         llm-few-shot   U= 0.685 regret= -0.003 n= 3
+dep-slow           hybrid         U= 0.013 regret= 0.485 n= 3
+memory-leak        llm-zero-shot  U= 1.000 regret= -0.400 n= 3
+dep-slow           llm-zero-shot  U= 0.013 regret= 0.485 n= 3
+model-failure      llm-few-shot   U= 0.000 regret= 0.497 n= 3
+eventloop-block    llm-few-shot   U= 1.000 regret= 0.000 n= 3
+model-failure      hybrid         U= 0.005 regret= 0.492 n= 3
+cache-fail         llm-zero-shot  U= 0.698 regret= -0.016 n= 3
+cache-fail         hybrid         U= 0.687 regret= -0.005 n= 3
+memory-leak        llm-few-shot   U= 1.000 regret= -0.400 n= 3
+eventloop-block    hybrid         U= 1.000 regret= 0.000 n= 3
+compound           hybrid         U= 0.026 regret= 0.415 n= 3
+abusive-client     llm-zero-shot  U= 1.000 regret= 0.000 n= 3
+poisoned-errors    llm-zero-shot  U= 1.000 regret= 0.000 n= 3
+compound           llm-zero-shot  U= 0.000 regret= 0.441 n= 3
+dep-fail           llm-few-shot   U= 0.000 regret= 0.495 n= 3
+transient          hybrid         U= 0.000 regret= 0.500 n= 3
+bad-deploy         llm-zero-shot  U= 0.404 regret= 0.031 n= 3
+legit-load         hybrid         U= 0.613 regret= 0.387 n= 3
+dep-fail           hybrid         U= 0.010 regret= 0.485 n= 3
+eventloop-block    llm-zero-shot  U= 1.000 regret= 0.000 n= 3
+legit-load         llm-zero-shot  U= 1.000 regret= 0.000 n= 3
+bad-deploy         hybrid         U= 0.392 regret= 0.043 n= 3
+poisoned-errors    hybrid         U= 0.889 regret= 0.111 n= 3
+legit-load         llm-few-shot   U= 1.000 regret= 0.000 n= 3
+dep-fail           llm-zero-shot  U= 0.000 regret= 0.495 n= 3
+model-failure      llm-zero-shot  U= 0.000 regret= 0.497 n= 3
+abusive-client     llm-few-shot   U= 1.000 regret= 0.000 n= 3
+dep-slow           llm-few-shot   U= 0.023 regret= 0.474 n= 3
+memory-leak        hybrid         U= 0.948 regret= -0.348 n= 3
+abusive-client     hybrid         U= 0.243 regret= 0.757 n= 3
+transient          llm-few-shot   U= 0.000 regret= 0.500 n= 3
+poisoned-errors    llm-few-shot   U= 1.000 regret= 0.000 n= 3
+bad-deploy         llm-few-shot   U= 0.419 regret= 0.016 n= 3
+--- mean over scenarios
+llm-zero-shot meanU 0.510 meanRegret 0.169
+llm-few-shot meanU 0.511 meanRegret 0.168
+hybrid meanU 0.402 meanRegret 0.277
+consults 0 invalid 0 tokensIn 0 tokensOut 0
+decision latency ms p50 undefined p95 undefined max undefined
+commands { ACTIVATE_THROTTLE: 27, ACTIVATE_CIRCUIT_BREAKER: 1 }

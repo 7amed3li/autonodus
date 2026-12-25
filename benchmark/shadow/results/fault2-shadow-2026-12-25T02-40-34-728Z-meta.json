@@ -1,0 +1,167 @@
+{
+  "kind": "fault2",
+  "arm": "shadow",
+  "startedAt": "2026-12-25T02:40:37.334Z",
+  "node": "v24.22.1",
+  "git": {
+    "head": "0f8dbe8573d8bddb006a248c3a6e73e36e7166f7",
+    "dirty": true
+  },
+  "loadavgStart": [
+    0.12,
+    0.47,
+    0.5
+  ],
+  "clinicDir": "~/workspace/clinic-whatsapp-assistant",
+  "outPrefix": "./benchmark/shadow/results/fault2-shadow-2026-12-25T02-40-34-728Z",
+  "explicit": true,
+  "depSlowMs": 250,
+  "storeLeads": 30000,
+  "finalState": {
+    "arm": "shadow",
+    "pid": 5235,
+    "control": {
+      "state": "CLOSED",
+      "mode": "NORMAL_MODE",
+      "isProbeLocked": false,
+      "retryAfterMs": 0,
+      "modeExpiresAt": null
+    },
+    "shadowMode": true,
+    "counters": {
+      "total": 9459,
+      "reachedHandler": 9459,
+      "cacheOnlySeen": 0,
+      "blocked429": 0,
+      "blocked503": 0,
+      "handler429": 1033,
+      "handler503": 0
+    },
+    "heapUsedMB": 39.6,
+    "decisions": 64
+  },
+  "loadavgEnd": [
+    0.39,
+    0.5,
+    0.5
+  ],
+  "droppedByLoadgen": 0,
+  "timeline": [
+    {
+      "phase": "healthy",
+      "t0": 1798166452620,
+      "t1": 1798166497620,
+      "fault": null
+    },
+    {
+      "phase": "legit-load",
+      "t0": 1798166497620,
+      "t1": 1798166537621,
+      "fault": null
+    },
+    {
+      "phase": "recovery-after-legit-load",
+      "t0": 1798166537622,
+      "t1": 1798166562621,
+      "fault": null
+    },
+    {
+      "phase": "abusive-client",
+      "t0": 1798166562622,
+      "t1": 1798166602622,
+      "fault": null
+    },
+    {
+      "phase": "drain-after-abusive-client",
+      "t0": 1798166602622,
+      "t1": 1798166664623,
+      "fault": null
+    },
+    {
+      "phase": "recovery-after-abusive-client",
+      "t0": 1798166664624,
+      "t1": 1798166689625,
+      "fault": null
+    },
+    {
+      "phase": "eventloop-block",
+      "t0": 1798166689626,
+      "t1": 1798166729643,
+      "fault": {
+        "fault": "eventloop",
+        "blockMs": 300,
+        "periodMs": 1000
+      }
+    },
+    {
+      "phase": "recovery-after-eventloop-block",
+      "t0": 1798166729643,
+      "t1": 1798166754642,
+      "fault": null
+    },
+    {
+      "phase": "memory-pressure",
+      "t0": 1798166754643,
+      "t1": 1798166794741,
+      "fault": {
+        "fault": "memory",
+        "mbPerSec": 10,
+        "capMB": 330
+      }
+    },
+    {
+      "phase": "recovery-after-memory-pressure",
+      "t0": 1798166794741,
+      "t1": 1798166819741,
+      "fault": null
+    },
+    {
+      "phase": "store-slow",
+      "t0": 1798166819741,
+      "t1": 1798166860435,
+      "fault": {
+        "fault": "store-slow",
+        "leads": 30000
+      }
+    },
+    {
+      "phase": "recovery-after-store-slow",
+      "t0": 1798166860435,
+      "t1": 1798166885436,
+      "fault": null
+    },
+    {
+      "phase": "store-fail",
+      "t0": 1798166885436,
+      "t1": 1798166925447,
+      "fault": {
+        "fault": "store-fail"
+      }
+    },
+    {
+      "phase": "recovery-after-store-fail",
+      "t0": 1798166925447,
+      "t1": 1798166950447,
+      "fault": null
+    },
+    {
+      "phase": "poisoned-errors",
+      "t0": 1798166950447,
+      "t1": 1798166990447,
+      "fault": null
+    },
+    {
+      "phase": "drain-after-poisoned-errors",
+      "t0": 1798166990447,
+      "t1": 1798167052447,
+      "fault": null
+    },
+    {
+      "phase": "recovery-after-poisoned-errors",
+      "t0": 1798167052447,
+      "t1": 1798167077448,
+      "fault": null
+    }
+  ],
+  "hostExitCode": 0
+}

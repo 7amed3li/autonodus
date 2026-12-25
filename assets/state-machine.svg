@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">autonodus state machine</title>
+  <desc id="desc">CLOSED to OPEN, OPEN to HALF_OPEN, and HALF_OPEN back to CLOSED or OPEN</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#475569" />
+    </marker>
+    <style>
+      .state { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .title { fill: #0f172a; font-family: Arial, sans-serif; font-size: 24px; font-weight: 700; }
+      .line { stroke: #475569; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .label { fill: #334155; font-family: Arial, sans-serif; font-size: 16px; font-weight: 600; }
+      .bg { fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1100" height="430" />
+
+  <circle class="state" cx="180" cy="215" r="95" />
+  <text class="title" x="180" y="225" text-anchor="middle">CLOSED</text>
+
+  <circle class="state" cx="550" cy="215" r="95" />
+  <text class="title" x="550" y="225" text-anchor="middle">OPEN</text>
+
+  <circle class="state" cx="920" cy="215" r="95" />
+  <text class="title" x="920" y="225" text-anchor="middle">HALF_OPEN</text>
+
+  <line class="line" x1="275" y1="215" x2="455" y2="215" />
+  <text class="label" x="365" y="185" text-anchor="middle">AI says ACTIVATE_CIRCUIT_BREAKER</text>
+
+  <line class="line" x1="645" y1="215" x2="825" y2="215" />
+  <text class="label" x="735" y="185" text-anchor="middle">after 30s (automatic)</text>
+
+  <path class="line" d="M920,120 C1000,40 1065,80 1065,180 C1065,290 980,330 920,305" />
+  <text class="label" x="1040" y="70" text-anchor="end">probe request fails</text>
+
+  <path class="line" d="M825,265 C730,345 430,355 250,265" />
+  <text class="label" x="540" y="380" text-anchor="middle">probe request succeeds</text>
+</svg>

@@ -1,0 +1,5 @@
+{"t":1798162373732,"fault":"eventloop","blockMs":300,"periodMs":1000,"on":true}
+{"t":1798162413739,"fault":"eventloop","blockMs":300,"periodMs":1000,"on":false}
+{"t":1798162438741,"fault":"memory","mbPerSec":10,"capMB":330,"on":true}
+{"t":1798162478912,"fault":"memory","mbPerSec":10,"capMB":330,"on":false}
+{"t":1798162504044,"fault":"store-slow","leads":30000,"on":true}

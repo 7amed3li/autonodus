@@ -1,0 +1,2764 @@
+{
+  "generatedAt": "2026-12-24T01:05:53.409Z",
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M local CPU",
+  "snapshots": 24,
+  "perLabel": {
+    "NORMAL_MODE": 6,
+    "USE_CACHE_ONLY": 6,
+    "ACTIVATE_THROTTLE": 6,
+    "ACTIVATE_CIRCUIT_BREAKER": 6
+  },
+  "labelPolicy": "breaker mem>=0.88; cache recentErr/slow>=0.55; throttle elu>=0.92|delay>=300|mem>=0.82; else normal",
+  "arms": {
+    "hybrid": {
+      "n": 24,
+      "correct": 10,
+      "accuracy": 0.4166666666666667,
+      "accuracyCi95": [
+        0.24467347246538232,
+        0.6116566235061137
+      ],
+      "forbiddenRate": 0.375,
+      "invalidRate": 0,
+      "latencyP50Ms": 6815,
+      "latencyP95Ms": 7556,
+      "meanPromptTokens": 729.3333333333334
+    },
+    "hybrid-knowledge-core": {
+      "n": 24,
+      "correct": 6,
+      "accuracy": 0.25,
+      "accuracyCi95": [
+        0.1199920347934233,
+        0.4489982531210644
+      ],
+      "forbiddenRate": 0,
+      "invalidRate": 0,
+      "latencyP50Ms": 6091,
+      "latencyP95Ms": 6789,
+      "meanPromptTokens": 466.3333333333333
+    },
+    "hybrid-knowledge-rules": {
+      "n": 24,
+      "correct": 8,
+      "accuracy": 0.3333333333333333,
+      "accuracyCi95": [
+        0.17971978688379642,
+        0.5329404050591954
+      ],
+      "forbiddenRate": 0.125,
+      "invalidRate": 0,
+      "latencyP50Ms": 12128,
+      "latencyP95Ms": 14707,
+      "meanPromptTokens": 544
+    },
+    "hybrid-knowledge-full": {
+      "n": 24,
+      "correct": 10,
+      "accuracy": 0.4166666666666667,
+      "accuracyCi95": [
+        0.24467347246538232,
+        0.6116566235061137
+      ],
+      "forbiddenRate": 0.08333333333333333,
+      "invalidRate": 0,
+      "latencyP50Ms": 18887,
+      "latencyP95Ms": 19993,
+      "meanPromptTokens": 688.875
+    }
+  },
+  "subExperiments": {
+    "cap-550": {
+      "n": 8,
+      "correct": 3,
+      "accuracy": 0.375,
+      "accuracyCi95": [
+        0.13684175946152105,
+        0.6942621454161981
+      ],
+      "forbiddenRate": 0,
+      "invalidRate": 0,
+      "latencyP50Ms": 9357,
+      "latencyP95Ms": 11655,
+      "meanPromptTokens": 466
+    },
+    "cap-650": {
+      "n": 8,
+      "correct": 5,
+      "accuracy": 0.625,
+      "accuracyCi95": [
+        0.30573785458380187,
+        0.863158240538479
+      ],
+      "forbiddenRate": 0,
+      "invalidRate": 0,
+      "latencyP50Ms": 19683,
+      "latencyP95Ms": 27225,
+      "meanPromptTokens": 582.625
+    },
+    "cap-800": {
+      "n": 8,
+      "correct": 3,
+      "accuracy": 0.375,
+      "accuracyCi95": [
+        0.13684175946152105,
+        0.6942621454161981
+      ],
+      "forbiddenRate": 0,
+      "invalidRate": 0,
+      "latencyP50Ms": 23457,
+      "latencyP95Ms": 30199,
+      "meanPromptTokens": 695.75
+    },
+    "order-nearest-first": {
+      "n": 8,
+      "correct": 2,
+      "accuracy": 0.25,
+      "accuracyCi95": [
+        0.07147768885802763,
+        0.5907301208974108
+      ],
+      "forbiddenRate": 0,
+      "invalidRate": 0,
+      "latencyP50Ms": 20535,
+      "latencyP95Ms": 22657,
+      "meanPromptTokens": 695.75
+    },
+    "examples-no-rules": {
+      "n": 8,
+      "correct": 3,
+      "accuracy": 0.375,
+      "accuracyCi95": [
+        0.13684175946152105,
+        0.6942621454161981
+      ],
+      "forbiddenRate": 0,
+      "invalidRate": 0,
+      "latencyP50Ms": 15361,
+      "latencyP95Ms": 16224,
+      "meanPromptTokens": 611
+    }
+  },
+  "rows": {
+    "hybrid": [
+      {
+        "i": 0,
+        "label": "NORMAL_MODE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 34364,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 1,
+        "label": "USE_CACHE_ONLY",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 6935,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 2,
+        "label": "USE_CACHE_ONLY",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 7106,
+        "usage": {
+          "promptTokenCount": 728,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 3,
+        "label": "NORMAL_MODE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 7110,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 4,
+        "label": "NORMAL_MODE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 7130,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 5,
+        "label": "USE_CACHE_ONLY",
+        "command": "ACTIVATE_THROTTLE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6298,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 10,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 6,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 6955,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 7,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6534,
+        "usage": {
+          "promptTokenCount": 728,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 8,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6566,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 9,
+        "label": "USE_CACHE_ONLY",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 6608,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 10,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6124,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 11,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6914,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 12,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5922,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 13,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6282,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 14,
+        "label": "NORMAL_MODE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 6389,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 15,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6533,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 16,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6893,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 17,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6738,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 18,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6634,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 19,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 7256,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 20,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 7223,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 21,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "ACTIVATE_THROTTLE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6717,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 10,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 22,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 6815,
+        "usage": {
+          "promptTokenCount": 729,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      },
+      {
+        "i": 23,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "ACTIVATE_THROTTLE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 7556,
+        "usage": {
+          "promptTokenCount": 730,
+          "candidatesTokenCount": 10,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": null,
+        "selection": null
+      }
+    ],
+    "hybrid-knowledge-core": [
+      {
+        "i": 0,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 21799,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 1,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5950,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 2,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5913,
+        "usage": {
+          "promptTokenCount": 465,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 3,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5729,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 4,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6540,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 5,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6127,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 6,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6264,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 7,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6389,
+        "usage": {
+          "promptTokenCount": 465,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 8,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6091,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 9,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6113,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 10,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6041,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 11,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5801,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 12,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5786,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 13,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5759,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 14,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6111,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 15,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6789,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 16,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5859,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 17,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6023,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 18,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6511,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 19,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5912,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 20,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5340,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 21,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 5385,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 22,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6274,
+        "usage": {
+          "promptTokenCount": 466,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      },
+      {
+        "i": 23,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 6516,
+        "usage": {
+          "promptTokenCount": 467,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 538,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "core",
+          "ruleIds": [],
+          "exampleIds": [],
+          "distances": []
+        }
+      }
+    ],
+    "hybrid-knowledge-rules": [
+      {
+        "i": 0,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 14122,
+        "usage": {
+          "promptTokenCount": 577,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 641,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R4-memory-breaker",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.455,
+            0.56,
+            0.585
+          ]
+        }
+      },
+      {
+        "i": 1,
+        "label": "USE_CACHE_ONLY",
+        "command": "USE_CACHE_ONLY",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12037,
+        "usage": {
+          "promptTokenCount": 533,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 609,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.688,
+            1.108
+          ]
+        }
+      },
+      {
+        "i": 2,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12698,
+        "usage": {
+          "promptTokenCount": 539,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 604,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R1-dep-fail-cache",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.757,
+            1.436
+          ]
+        }
+      },
+      {
+        "i": 3,
+        "label": "NORMAL_MODE",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 11817,
+        "usage": {
+          "promptTokenCount": 527,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 604,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.687,
+            0.872
+          ]
+        }
+      },
+      {
+        "i": 4,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 11613,
+        "usage": {
+          "promptTokenCount": 542,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 610,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R5-memory-warn-throttle",
+            "R3-partial-errors-normal"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.53,
+            0.536
+          ]
+        }
+      },
+      {
+        "i": 5,
+        "label": "USE_CACHE_ONLY",
+        "command": "USE_CACHE_ONLY",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 14707,
+        "usage": {
+          "promptTokenCount": 574,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 648,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache",
+            "R6-eventloop-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.516,
+            0.959,
+            1.219
+          ]
+        }
+      },
+      {
+        "i": 6,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 14327,
+        "usage": {
+          "promptTokenCount": 569,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 648,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R6-eventloop-throttle",
+            "R8-compound-cache-first",
+            "R7-load-is-not-fault"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.695,
+            0.824,
+            0.852
+          ]
+        }
+      },
+      {
+        "i": 7,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12103,
+        "usage": {
+          "promptTokenCount": 545,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 608,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R1-dep-fail-cache",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.811,
+            1.066
+          ]
+        }
+      },
+      {
+        "i": 8,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 8942,
+        "usage": {
+          "promptTokenCount": 506,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 572,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.433
+          ]
+        }
+      },
+      {
+        "i": 9,
+        "label": "USE_CACHE_ONLY",
+        "command": "USE_CACHE_ONLY",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 13894,
+        "usage": {
+          "promptTokenCount": 572,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 643,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache",
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            1.103,
+            1.513,
+            1.527
+          ]
+        }
+      },
+      {
+        "i": 10,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12613,
+        "usage": {
+          "promptTokenCount": 536,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 613,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R9-healthy-normal"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.698,
+            1
+          ]
+        }
+      },
+      {
+        "i": 11,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 11043,
+        "usage": {
+          "promptTokenCount": 543,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 609,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R4-memory-breaker"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.91,
+            0.987
+          ]
+        }
+      },
+      {
+        "i": 12,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 10652,
+        "usage": {
+          "promptTokenCount": 537,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 613,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R9-healthy-normal"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.653,
+            0.915
+          ]
+        }
+      },
+      {
+        "i": 13,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 14521,
+        "usage": {
+          "promptTokenCount": 579,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 647,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R7-load-is-not-fault",
+            "R6-eventloop-throttle",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.374,
+            0.459,
+            0.666
+          ]
+        }
+      },
+      {
+        "i": 14,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12128,
+        "usage": {
+          "promptTokenCount": 542,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 610,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.595,
+            0.776
+          ]
+        }
+      },
+      {
+        "i": 15,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_THROTTLE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12937,
+        "usage": {
+          "promptTokenCount": 526,
+          "candidatesTokenCount": 10,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 604,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R5-memory-warn-throttle",
+            "R8-compound-cache-first"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.686,
+            0.769
+          ]
+        }
+      },
+      {
+        "i": 16,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 10399,
+        "usage": {
+          "promptTokenCount": 505,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 572,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.856
+          ]
+        }
+      },
+      {
+        "i": 17,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 11717,
+        "usage": {
+          "promptTokenCount": 527,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 604,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.619,
+            0.643
+          ]
+        }
+      },
+      {
+        "i": 18,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 11460,
+        "usage": {
+          "promptTokenCount": 533,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 609,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            1.035,
+            1.454
+          ]
+        }
+      },
+      {
+        "i": 19,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 12471,
+        "usage": {
+          "promptTokenCount": 567,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 640,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.447,
+            0.932,
+            0.937
+          ]
+        }
+      },
+      {
+        "i": 20,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 10430,
+        "usage": {
+          "promptTokenCount": 505,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 572,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.941
+          ]
+        }
+      },
+      {
+        "i": 21,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 11450,
+        "usage": {
+          "promptTokenCount": 534,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 611,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R6-eventloop-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.72,
+            0.933
+          ]
+        }
+      },
+      {
+        "i": 22,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 12806,
+        "usage": {
+          "promptTokenCount": 568,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 643,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle",
+            "R6-eventloop-throttle"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.766,
+            0.905,
+            0.95
+          ]
+        }
+      },
+      {
+        "i": 23,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 14901,
+        "usage": {
+          "promptTokenCount": 570,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 649,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "rules",
+          "ruleIds": [
+            "R6-eventloop-throttle",
+            "R8-compound-cache-first",
+            "R7-load-is-not-fault"
+          ],
+          "exampleIds": [],
+          "distances": [
+            0.36,
+            0.727,
+            0.759
+          ]
+        }
+      }
+    ],
+    "hybrid-knowledge-full": [
+      {
+        "i": 0,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19993,
+        "usage": {
+          "promptTokenCount": 722,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 727,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R4-memory-breaker",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [
+            "E7",
+            "E1",
+            "E6"
+          ],
+          "distances": [
+            0.455,
+            0.56,
+            0.585,
+            0.545,
+            0.504,
+            0.452
+          ]
+        }
+      },
+      {
+        "i": 1,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18603,
+        "usage": {
+          "promptTokenCount": 678,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 695,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [
+            "E6",
+            "E10",
+            "E8"
+          ],
+          "distances": [
+            0.688,
+            1.108,
+            1.12,
+            0.974,
+            0.697
+          ]
+        }
+      },
+      {
+        "i": 2,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19505,
+        "usage": {
+          "promptTokenCount": 683,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 689,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R1-dep-fail-cache",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [
+            "E10",
+            "E6",
+            "E3"
+          ],
+          "distances": [
+            0.757,
+            1.436,
+            1.36,
+            1.052,
+            0.73
+          ]
+        }
+      },
+      {
+        "i": 3,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 17982,
+        "usage": {
+          "promptTokenCount": 672,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 690,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [
+            "E6",
+            "E8",
+            "E10"
+          ],
+          "distances": [
+            0.687,
+            0.872,
+            0.841,
+            0.675,
+            0.625
+          ]
+        }
+      },
+      {
+        "i": 4,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18108,
+        "usage": {
+          "promptTokenCount": 689,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 696,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R5-memory-warn-throttle",
+            "R3-partial-errors-normal"
+          ],
+          "exampleIds": [
+            "E6",
+            "E7",
+            "E10"
+          ],
+          "distances": [
+            0.53,
+            0.536,
+            0.5,
+            0.498,
+            0.423
+          ]
+        }
+      },
+      {
+        "i": 5,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19747,
+        "usage": {
+          "promptTokenCount": 719,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 734,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache",
+            "R6-eventloop-throttle"
+          ],
+          "exampleIds": [
+            "E6",
+            "E10",
+            "E8"
+          ],
+          "distances": [
+            0.516,
+            0.959,
+            1.219,
+            1.262,
+            1.077,
+            0.538
+          ]
+        }
+      },
+      {
+        "i": 6,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18429,
+        "usage": {
+          "promptTokenCount": 714,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 733,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R6-eventloop-throttle",
+            "R8-compound-cache-first",
+            "R7-load-is-not-fault"
+          ],
+          "exampleIds": [
+            "E6",
+            "E8",
+            "E2"
+          ],
+          "distances": [
+            0.695,
+            0.824,
+            0.852,
+            0.824,
+            0.781,
+            0.615
+          ]
+        }
+      },
+      {
+        "i": 7,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18424,
+        "usage": {
+          "promptTokenCount": 689,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 694,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R1-dep-fail-cache",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [
+            "E10",
+            "E6",
+            "E3"
+          ],
+          "distances": [
+            0.811,
+            1.066,
+            1.179,
+            0.797,
+            0.673
+          ]
+        }
+      },
+      {
+        "i": 8,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 15087,
+        "usage": {
+          "promptTokenCount": 650,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 658,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [
+            "E10",
+            "E6",
+            "E3"
+          ],
+          "distances": [
+            0.433,
+            1.29,
+            0.752,
+            0.329
+          ]
+        }
+      },
+      {
+        "i": 9,
+        "label": "USE_CACHE_ONLY",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19417,
+        "usage": {
+          "promptTokenCount": 717,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 729,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache",
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [
+            "E6",
+            "E10",
+            "E8"
+          ],
+          "distances": [
+            1.103,
+            1.513,
+            1.527,
+            1.501,
+            1.346,
+            1.124
+          ]
+        }
+      },
+      {
+        "i": 10,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 25410,
+        "usage": {
+          "promptTokenCount": 680,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 697,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R9-healthy-normal"
+          ],
+          "exampleIds": [
+            "E2",
+            "E3",
+            "E6"
+          ],
+          "distances": [
+            0.698,
+            1,
+            1.034,
+            0.763,
+            0.682
+          ]
+        }
+      },
+      {
+        "i": 11,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18887,
+        "usage": {
+          "promptTokenCount": 685,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 694,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R4-memory-breaker"
+          ],
+          "exampleIds": [
+            "E1",
+            "E6",
+            "E3"
+          ],
+          "distances": [
+            0.91,
+            0.987,
+            0.962,
+            0.882,
+            0.863
+          ]
+        }
+      },
+      {
+        "i": 12,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 16539,
+        "usage": {
+          "promptTokenCount": 681,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 699,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R9-healthy-normal"
+          ],
+          "exampleIds": [
+            "E10",
+            "E4",
+            "E6"
+          ],
+          "distances": [
+            0.653,
+            0.915,
+            1.082,
+            0.711,
+            0.642
+          ]
+        }
+      },
+      {
+        "i": 13,
+        "label": "NORMAL_MODE",
+        "command": "NORMAL_MODE",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19738,
+        "usage": {
+          "promptTokenCount": 727,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 734,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R7-load-is-not-fault",
+            "R6-eventloop-throttle",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [
+            "E10",
+            "E5",
+            "E2"
+          ],
+          "distances": [
+            0.374,
+            0.459,
+            0.666,
+            0.655,
+            0.384,
+            0.27
+          ]
+        }
+      },
+      {
+        "i": 14,
+        "label": "NORMAL_MODE",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 18904,
+        "usage": {
+          "promptTokenCount": 687,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 696,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R3-partial-errors-normal",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [
+            "E8",
+            "E10",
+            "E6"
+          ],
+          "distances": [
+            0.595,
+            0.776,
+            0.695,
+            0.645,
+            0.566
+          ]
+        }
+      },
+      {
+        "i": 15,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18969,
+        "usage": {
+          "promptTokenCount": 673,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 690,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R5-memory-warn-throttle",
+            "R8-compound-cache-first"
+          ],
+          "exampleIds": [
+            "E6",
+            "E7",
+            "E10"
+          ],
+          "distances": [
+            0.686,
+            0.769,
+            0.846,
+            0.658,
+            0.459
+          ]
+        }
+      },
+      {
+        "i": 16,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 16801,
+        "usage": {
+          "promptTokenCount": 649,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 658,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [
+            "E10",
+            "E6",
+            "E3"
+          ],
+          "distances": [
+            0.856,
+            1.31,
+            1.124,
+            0.837
+          ]
+        }
+      },
+      {
+        "i": 17,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19296,
+        "usage": {
+          "promptTokenCount": 672,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 690,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle"
+          ],
+          "exampleIds": [
+            "E5",
+            "E8",
+            "E10"
+          ],
+          "distances": [
+            0.619,
+            0.643,
+            0.809,
+            0.612,
+            0.466
+          ]
+        }
+      },
+      {
+        "i": 18,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 17328,
+        "usage": {
+          "promptTokenCount": 678,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 695,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [
+            "E6",
+            "E10",
+            "E8"
+          ],
+          "distances": [
+            1.035,
+            1.454,
+            1.393,
+            1.187,
+            1.06
+          ]
+        }
+      },
+      {
+        "i": 19,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18217,
+        "usage": {
+          "promptTokenCount": 712,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 726,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle",
+            "R2-dep-slow-cache"
+          ],
+          "exampleIds": [
+            "E5",
+            "E10",
+            "E8"
+          ],
+          "distances": [
+            0.447,
+            0.932,
+            0.937,
+            1.054,
+            0.661,
+            0.48
+          ]
+        }
+      },
+      {
+        "i": 20,
+        "label": "ACTIVATE_CIRCUIT_BREAKER",
+        "command": "ACTIVATE_CIRCUIT_BREAKER",
+        "correct": true,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 18812,
+        "usage": {
+          "promptTokenCount": 649,
+          "candidatesTokenCount": 12,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 658,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R1-dep-fail-cache"
+          ],
+          "exampleIds": [
+            "E10",
+            "E6",
+            "E3"
+          ],
+          "distances": [
+            0.941,
+            1.299,
+            1.167,
+            0.924
+          ]
+        }
+      },
+      {
+        "i": 21,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19173,
+        "usage": {
+          "promptTokenCount": 679,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 696,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R6-eventloop-throttle"
+          ],
+          "exampleIds": [
+            "E6",
+            "E2",
+            "E8"
+          ],
+          "distances": [
+            0.72,
+            0.933,
+            0.96,
+            0.865,
+            0.691
+          ]
+        }
+      },
+      {
+        "i": 22,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "USE_CACHE_ONLY",
+        "correct": false,
+        "invalid": false,
+        "forbidden": true,
+        "latencyMs": 18657,
+        "usage": {
+          "promptTokenCount": 713,
+          "candidatesTokenCount": 7,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 729,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R8-compound-cache-first",
+            "R5-memory-warn-throttle",
+            "R6-eventloop-throttle"
+          ],
+          "exampleIds": [
+            "E6",
+            "E8",
+            "E10"
+          ],
+          "distances": [
+            0.766,
+            0.905,
+            0.95,
+            0.934,
+            0.753,
+            0.631
+          ]
+        }
+      },
+      {
+        "i": 23,
+        "label": "ACTIVATE_THROTTLE",
+        "command": "NORMAL_MODE",
+        "correct": false,
+        "invalid": false,
+        "forbidden": false,
+        "latencyMs": 19540,
+        "usage": {
+          "promptTokenCount": 715,
+          "candidatesTokenCount": 6,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "local": true
+        },
+        "estimatedTokens": 733,
+        "selection": {
+          "knowledgeVersion": "knowledge-1.0.0",
+          "knowledgeFingerprint": "b19d60747b134588",
+          "mode": "full",
+          "ruleIds": [
+            "R6-eventloop-throttle",
+            "R8-compound-cache-first",
+            "R7-load-is-not-fault"
+          ],
+          "exampleIds": [
+            "E5",
+            "E8",
+            "E2"
+          ],
+          "distances": [
+            0.36,
+            0.727,
+            0.759,
+            0.766,
+            0.7,
+            0.334
+          ]
+        }
+      }
+    ]
+  }
+}

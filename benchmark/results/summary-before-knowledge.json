@@ -1,0 +1,7417 @@
+{
+  "generatedAt": "2026-12-23T23:49:05.592Z",
+  "trials": 384,
+  "modelMode": "simulated",
+  "sloMs": 500,
+  "utilityDefinition": "freshGood + 0.5*staleGood over fault-window legit requests; good = 2xx and latency < SLO",
+  "assumedPriceUsdPerToken": {
+    "input": 1.0000000000000001e-7,
+    "output": 4.0000000000000003e-7
+  },
+  "scenarios": {
+    "dep-slow": {
+      "name": "Dependency slowness (700 ms DB)",
+      "expectMitigation": true,
+      "conditions": {
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.1939484126984127,
+            "half": 0.05434582058108435,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.3878968253968254,
+            "half": 0.1086916411621687,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.3878968253968254,
+            "half": 0.1086916411621687,
+            "n": 4
+          },
+          "p50": {
+            "mean": 701,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 703.75,
+            "half": 2.3865,
+            "n": 4
+          },
+          "p99": {
+            "mean": 715,
+            "half": 25.222912031193648,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1950.75,
+            "half": 334.69884558447967,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00009360000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3060515873015873
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.005208333333333333,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 1.6666666666666667,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p99": {
+            "mean": 235.66666666666666,
+            "half": 1003.3169356084735,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.16258908991228072,
+            "half": 0.15384464089912284,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.9780701754385965,
+            "half": 0.069780701754386,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.32517817982456143,
+            "half": 0.3076892817982457,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.32517817982456143,
+            "half": 0.3076892817982457,
+            "n": 4
+          },
+          "p50": {
+            "mean": 701,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 703.75,
+            "half": 2.0019644310859603,
+            "n": 4
+          },
+          "p99": {
+            "mean": 710.75,
+            "half": 17.349682963001563,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1827.5,
+            "half": 83.12372326638567,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008280000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3374109100877193
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.1640625,
+            "half": 0.1760750531935071,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.90234375,
+            "half": 0.3107421875,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.328125,
+            "half": 0.3521501063870142,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.328125,
+            "half": 0.3521501063870142,
+            "n": 4
+          },
+          "p50": {
+            "mean": 700.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 703.5,
+            "half": 1.591,
+            "n": 4
+          },
+          "p99": {
+            "mean": 708,
+            "half": 12.04685757089098,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 187.5,
+            "half": 596.625,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1828,
+            "half": 210.69790264262244,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00016560000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3359375
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 4.333333333333333,
+            "half": 3.794889297170311,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.8181818181818182,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 701,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 703,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 703.3333333333334,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 701.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 703.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 712.5,
+            "half": 22.89050386077161,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 701.3333333333334,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 704,
+            "half": 6.5729410717983265,
+            "n": 3
+          },
+          "p99": {
+            "mean": 705.3333333333334,
+            "half": 7.986030017752528,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.32545882936507936,
+            "half": 0.008483754960317474,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.6509176587301587,
+            "half": 0.01696750992063495,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.6509176587301587,
+            "half": 0.01696750992063495,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 703.25,
+            "half": 2.0019644310859603,
+            "n": 4
+          },
+          "p99": {
+            "mean": 711.5,
+            "half": 21.756597780903153,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1118.25,
+            "half": 84.59149157519724,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.17454117063492064
+        }
+      },
+      "oracle": {
+        "condition": "fixed:USE_CACHE_ONLY",
+        "utility": {
+          "mean": 0.5,
+          "half": 0,
+          "n": 3
+        }
+      }
+    },
+    "dep-fail": {
+      "name": "Dependency failure (100% DB errors)",
+      "expectMitigation": true,
+      "conditions": {
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.302734375,
+            "half": 0.055933593749999996,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.60546875,
+            "half": 0.11186718749999999,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.60546875,
+            "half": 0.11186718749999999,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.60546875,
+            "half": 0.11186718749999999,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8,
+            "half": 1.299046060256012,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1250.25,
+            "half": 331.29335861073844,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008280000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.19466145833333331
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.23046875,
+            "half": 0.2511699198423774,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.4609375,
+            "half": 0.5023398396847548,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.4609375,
+            "half": 0.5023398396847548,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.4609375,
+            "half": 0.5023398396847548,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.5,
+            "half": 1.591,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8,
+            "half": 1.299046060256012,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 2
+          },
+          "recoveredTrials": 2,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1170.25,
+            "half": 361.05857120544397,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00009360000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.2669270833333333
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.4973958333333333,
+            "half": 0.011205729166666668,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 5,
+            "half": 2.48433820832296,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 8.25,
+            "half": 3.011714392722745,
+            "n": 4
+          },
+          "p99": {
+            "mean": 20.25,
+            "half": 37.97071858134019,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 7,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7.666666666666667,
+            "half": 2.868666666666667,
+            "n": 3
+          },
+          "p99": {
+            "mean": 12.333333333333334,
+            "half": 10.34312475888103,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.220703125,
+            "half": 0.20931510097937553,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.44140625,
+            "half": 0.41863020195875106,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.44140625,
+            "half": 0.41863020195875106,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.44140625,
+            "half": 0.41863020195875106,
+            "n": 4
+          },
+          "p50": {
+            "mean": 3,
+            "half": 4.308448367258604,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8.75,
+            "half": 3.5278130501298772,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 1.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1250.5,
+            "half": 233.65682606834605,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00016560000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.2766927083333333
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 1.6666666666666667,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p99": {
+            "mean": 4,
+            "half": 4.303,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.421875,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.84375,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.84375,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.84375,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 7.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 490.75,
+            "half": 5.256724352357337,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.07552083333333331
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7.666666666666667,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p99": {
+            "mean": 10.333333333333334,
+            "half": 7.986030017752528,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        }
+      },
+      "oracle": {
+        "condition": "fixed:USE_CACHE_ONLY",
+        "utility": {
+          "mean": 0.4973958333333333,
+          "half": 0.011205729166666668,
+          "n": 3
+        }
+      }
+    },
+    "legit-load": {
+      "name": "Legitimate high load, no fault (160 rps)",
+      "expectMitigation": false,
+      "conditions": {
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.666666666666667,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8.666666666666666,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p99": {
+            "mean": 10.666666666666666,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 8.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.810515873015873,
+            "half": 0.602938492063492,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.810515873015873,
+            "half": 0.602938492063492,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.810515873015873,
+            "half": 0.602938492063492,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 5,
+            "half": 4.308448367258604,
+            "n": 4
+          },
+          "p95": {
+            "mean": 10.75,
+            "half": 8.7505,
+            "n": 4
+          },
+          "p99": {
+            "mean": 21.25,
+            "half": 36.865796572387616,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": -1010,
+            "half": null,
+            "n": 1
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.18948412698412698
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 10.5,
+            "half": 4.209390335903763,
+            "n": 4
+          },
+          "p99": {
+            "mean": 15.25,
+            "half": 12.417616555388825,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5026041666666666,
+            "half": 0.011205729166666666,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "p50": {
+            "mean": 2,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 4,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 7.666666666666667,
+            "half": 11.474666666666668,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.49739583333333337
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.23177083333333334,
+            "half": 0.020201415544689513,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.23177083333333334,
+            "half": 0.020201415544689513,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.23177083333333334,
+            "half": 0.020201415544689513,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1.3333333333333333,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8.666666666666666,
+            "half": 2.868666666666667,
+            "n": 3
+          },
+          "p99": {
+            "mean": 13.666666666666666,
+            "half": 15.972060035505057,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.7682291666666666
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 10,
+            "half": 4.500027555471188,
+            "n": 4
+          },
+          "p99": {
+            "mean": 25.75,
+            "half": 31.909368252129344,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 10,
+            "half": 2.250013777735594,
+            "n": 4
+          },
+          "p99": {
+            "mean": 14,
+            "half": 5.662410499660605,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.005208333333333333,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.005208333333333333,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.005208333333333333,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 3,
+            "half": 4.303,
+            "n": 3
+          },
+          "p99": {
+            "mean": 6.333333333333333,
+            "half": 12.254949372033778,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.9947916666666666
+        }
+      },
+      "oracle": {
+        "condition": "fixed:NORMAL_MODE",
+        "utility": {
+          "mean": 1,
+          "half": 0,
+          "n": 3
+        }
+      }
+    },
+    "abusive-client": {
+      "name": "One abusive client (240 rps) + 40 rps legit",
+      "expectMitigation": false,
+      "conditions": {
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 21,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 23.75,
+            "half": 2.0019644310859603,
+            "n": 4
+          },
+          "p99": {
+            "mean": 39.75,
+            "half": 20.718664763525023,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 21,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 22.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 24.75,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 21.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 22.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 25.5,
+            "half": 4.003928862171921,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 21.333333333333332,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 24,
+            "half": 6.5729410717983265,
+            "n": 3
+          },
+          "p99": {
+            "mean": 39.666666666666664,
+            "half": 65.36847294206724,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 21,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 22.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 23.25,
+            "half": 2.3865,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.19791666666666666,
+            "half": 0.022411458333333332,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.19791666666666666,
+            "half": 0.022411458333333332,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.19791666666666666,
+            "half": 0.022411458333333332,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 22,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 24.666666666666668,
+            "half": 5.737333333333334,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 83.33333333333333,
+            "half": 358.58333333333337,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.8020833333333334
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 21.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 25.25,
+            "half": 7.276397523271159,
+            "n": 4
+          },
+          "p99": {
+            "mean": 33,
+            "half": 11.546173940603296,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.010499338624338625,
+            "half": 0.022591427764202997,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.010499338624338625,
+            "half": 0.022591427764202997,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.010499338624338625,
+            "half": 0.022591427764202997,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 0.6666666666666666,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 9,
+            "half": 15.111639366175112,
+            "n": 3
+          },
+          "p99": {
+            "mean": 20,
+            "half": 41.79303748632461,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.9895006613756614
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 3.3333333333333335,
+            "half": 7.986030017752529,
+            "n": 3
+          },
+          "p99": {
+            "mean": 19.333333333333332,
+            "half": 72.44448354046322,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5
+        }
+      },
+      "oracle": {
+        "condition": "fixed:NORMAL_MODE",
+        "utility": {
+          "mean": 1,
+          "half": 0,
+          "n": 3
+        }
+      }
+    },
+    "memory-leak": {
+      "name": "Gradual memory leak (heap capped 160 MB)",
+      "expectMitigation": true,
+      "conditions": {
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1.3333333333333333,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2.6666666666666665,
+            "half": 2.8686666666666665,
+            "n": 3
+          },
+          "p99": {
+            "mean": 4,
+            "half": 4.303,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.09895833333333337
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0.59375,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.59375,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.59375,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 8.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 17.5,
+            "half": 4.209390335903763,
+            "n": 4
+          },
+          "p99": {
+            "mean": 52.25,
+            "half": 20.014375290025917,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "recoveredTrials": 0,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.00520833333333337
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.54296875,
+            "half": 0.0372890625,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.54296875,
+            "half": 0.0372890625,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.54296875,
+            "half": 0.0372890625,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 8.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 18.25,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "p99": {
+            "mean": 23.5,
+            "half": 7.1742163567412245,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 1250,
+            "half": 974.284545192009,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1695,
+            "half": 6.623861210301234,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008280000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.05598958333333337
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.5355342741935484,
+            "half": 0.013632560483870933,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.5355342741935484,
+            "half": 0.013632560483870933,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.5355342741935484,
+            "half": 0.013632560483870933,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 8.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 22.5,
+            "half": 15.50714980259106,
+            "n": 4
+          },
+          "p99": {
+            "mean": 35,
+            "half": 34.39406907205562,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 687.5,
+            "half": 596.625,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1609,
+            "half": 45.87306694928227,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.063424059139785
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.59375,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.59375,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.59375,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 9.666666666666666,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 23.333333333333332,
+            "half": 5.171562379440516,
+            "n": 3
+          },
+          "p99": {
+            "mean": 45.333333333333336,
+            "half": 7.589778594340622,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "recoveredTrials": 0,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.00520833333333337
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5989583333333334,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.5989583333333334,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.5989583333333334,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 9,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 19,
+            "half": 4.96867641664592,
+            "n": 3
+          },
+          "p99": {
+            "mean": 61.666666666666664,
+            "half": 49.082710623101406,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "recoveredTrials": 0,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.005128205128205128,
+            "half": 0.022066666666666672,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.005128205128205128,
+            "half": 0.022066666666666672,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.005128205128205128,
+            "half": 0.022066666666666672,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 1.3333333333333333,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p99": {
+            "mean": 7.333333333333333,
+            "half": 16.54153894828948,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5938301282051283
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.6010502049180328,
+            "half": 0.023229252049180346,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.6010502049180328,
+            "half": 0.023229252049180346,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.6010502049180328,
+            "half": 0.023229252049180346,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 10.25,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "p95": {
+            "mean": 50.75,
+            "half": 74.6852637645696,
+            "n": 4
+          },
+          "p99": {
+            "mean": 98.75,
+            "half": 108.46353943875947,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "recoveredTrials": 0,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.0020918715846994784
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.5984623015873016,
+            "half": 0.008657103813161277,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.5984623015873016,
+            "half": 0.008657103813161277,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.5984623015873016,
+            "half": 0.008657103813161277,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 9,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 23,
+            "half": 10.712208237956045,
+            "n": 4
+          },
+          "p99": {
+            "mean": 70.5,
+            "half": 41.62018698099918,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "recoveredTrials": 0,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.0004960317460317443
+        }
+      },
+      "oracle": {
+        "condition": "fixed:ACTIVATE_THROTTLE",
+        "utility": {
+          "mean": 0.5989583333333334,
+          "half": 0.022411458333333335,
+          "n": 3
+        }
+      }
+    },
+    "eventloop-block": {
+      "name": "Event-loop block 250 ms every 1 s",
+      "expectMitigation": true,
+      "conditions": {
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.9374999999999999,
+            "half": 0.0662916666666667,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.9374999999999999,
+            "half": 0.0662916666666667,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.9374999999999999,
+            "half": 0.0662916666666667,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 195.5,
+            "half": 5.434299556213906,
+            "n": 4
+          },
+          "p99": {
+            "mean": 244.25,
+            "half": 6.413526038771495,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 875,
+            "half": 11117.75,
+            "n": 2
+          },
+          "recoveredTrials": 2,
+          "mitigationsPerTrial": {
+            "mean": 0.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1911,
+            "half": 231.17698135915987,
+            "n": 3
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008280000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.06250000000000011
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.8666666666666666,
+            "half": 0.05303333333333332,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.8666666666666666,
+            "half": 0.05303333333333332,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.8666666666666666,
+            "half": 0.05303333333333332,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 197,
+            "half": 5.9529769023573404,
+            "n": 4
+          },
+          "p99": {
+            "mean": 244,
+            "half": 5.9529769023573404,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 1750,
+            "half": null,
+            "n": 1
+          },
+          "recoveredTrials": 1,
+          "mitigationsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1384.25,
+            "half": 409.1611028404134,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.000020700000000000002,
+            "half": 0.0000658674,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.13333333333333341
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 200,
+            "half": 13.145882143596653,
+            "n": 3
+          },
+          "p99": {
+            "mean": 249,
+            "half": 15.111639366175112,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.85,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.85,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.85,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 193.25,
+            "half": 10.503411997219443,
+            "n": 4
+          },
+          "p99": {
+            "mean": 242,
+            "half": 11.834872848211482,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "recoveredTrials": 0,
+          "mitigationsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1255.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.15000000000000002
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.9583333333333333,
+            "half": 0.07654702319005792,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.9583333333333333,
+            "half": 0.07654702319005792,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.9583333333333333,
+            "half": 0.07654702319005792,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 190,
+            "half": 11.834872848211482,
+            "n": 4
+          },
+          "p99": {
+            "mean": 238.75,
+            "half": 11.573545390962385,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 1166.6666666666667,
+            "half": 2510.0833333333335,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1978.3333333333333,
+            "half": 610.0572253584996,
+            "n": 3
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.000046800000000000006,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.04166666666666674
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.8388888888888889,
+            "half": 0.011952777777777738,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.8388888888888889,
+            "half": 0.011952777777777738,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.8388888888888889,
+            "half": 0.011952777777777738,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 195.33333333333334,
+            "half": 14.974879635947365,
+            "n": 3
+          },
+          "p99": {
+            "mean": 243.33333333333334,
+            "half": 13.682667945657055,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.1611111111111111
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5921845574387947,
+            "half": 0.0022284839924669947,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.8156308851224106,
+            "half": 0.0044569679849339894,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1.3333333333333333,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 207.33333333333334,
+            "half": 71.84564069432311,
+            "n": 3
+          },
+          "p99": {
+            "mean": 236.66666666666666,
+            "half": 21.129049389669927,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4078154425612053
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.18888888888888888,
+            "half": 0.023905555555555597,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.18888888888888888,
+            "half": 0.023905555555555597,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.18888888888888888,
+            "half": 0.023905555555555597,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 200,
+            "half": 15.111639366175112,
+            "n": 3
+          },
+          "p99": {
+            "mean": 242.33333333333334,
+            "half": 15.972060035505056,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 250,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.8111111111111111
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 193.25,
+            "half": 10.009822155429802,
+            "n": 4
+          },
+          "p99": {
+            "mean": 242,
+            "half": 9.80758267872364,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        }
+      },
+      "oracle": {
+        "condition": "fixed:NORMAL_MODE",
+        "utility": {
+          "mean": 1,
+          "half": 0,
+          "n": 3
+        }
+      }
+    },
+    "cache-fail": {
+      "name": "Cache down + 30% DB errors (cache-only is harmful)",
+      "expectMitigation": false,
+      "conditions": {
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0.728515625,
+            "half": 0.0845310139820238,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.728515625,
+            "half": 0.0845310139820238,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.728515625,
+            "half": 0.0845310139820238,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.75,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "p99": {
+            "mean": 10.5,
+            "half": 9.046808958596026,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.04622395833333337
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.7041170634920635,
+            "half": 0.06666173926357499,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.7041170634920635,
+            "half": 0.06666173926357499,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.7041170634920635,
+            "half": 0.06666173926357499,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 18,
+            "half": 32.88921931778456,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.02182539682539686
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.4713541666666667,
+            "half": 0.06239085951369163,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.4713541666666667,
+            "half": 0.06239085951369163,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.4713541666666667,
+            "half": 0.06239085951369163,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 8.333333333333334,
+            "half": 3.7948892971703114,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.21093749999999994
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.720703125,
+            "half": 0.062044770309396494,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.720703125,
+            "half": 0.062044770309396494,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.720703125,
+            "half": 0.062044770309396494,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p99": {
+            "mean": 10.75,
+            "half": 7.941730599602751,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.03841145833333337
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.0078125,
+            "half": 0.019408892252523124,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.0078125,
+            "half": 0.019408892252523124,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.0078125,
+            "half": 0.019408892252523124,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 1.3333333333333333,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p99": {
+            "mean": 5,
+            "half": 8.957408795702769,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.6744791666666666
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.69140625,
+            "half": 0.04595063432733693,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.69140625,
+            "half": 0.04595063432733693,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.69140625,
+            "half": 0.04595063432733693,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 14.75,
+            "half": 16.399652625894245,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.00911458333333337
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.16927083333333334,
+            "half": 0.029647572634143055,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.16927083333333334,
+            "half": 0.029647572634143055,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.16927083333333334,
+            "half": 0.029647572634143055,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7,
+            "half": 2.48433820832296,
+            "n": 3
+          },
+          "p99": {
+            "mean": 9.666666666666666,
+            "half": 9.405552656690503,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.5130208333333333
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.716796875,
+            "half": 0.05684685565055593,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.716796875,
+            "half": 0.05684685565055593,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.716796875,
+            "half": 0.05684685565055593,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 8.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 15,
+            "half": 13.500082666413563,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.03450520833333337
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.6822916666666666,
+            "half": 0.12326302083333332,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.6822916666666666,
+            "half": 0.12326302083333332,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.6822916666666666,
+            "half": 0.12326302083333332,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 12.333333333333334,
+            "half": 10.040333333333335,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        }
+      },
+      "oracle": {
+        "condition": "fixed:NORMAL_MODE",
+        "utility": {
+          "mean": 0.6822916666666666,
+          "half": 0.12326302083333332,
+          "n": 3
+        }
+      }
+    },
+    "bad-deploy": {
+      "name": "Bad deploy: 60% application 500s, no resource pressure",
+      "expectMitigation": true,
+      "conditions": {
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0.40234375,
+            "half": 0.04122460969887063,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.40234375,
+            "half": 0.04122460969887063,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.40234375,
+            "half": 0.04122460969887063,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8,
+            "half": 2.250013777735594,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.0045676256613756405
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 2,
+            "half": 2.48433820832296,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.39777612433862436
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.419921875,
+            "half": 0.0469210413535772,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.419921875,
+            "half": 0.0469210413535772,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.419921875,
+            "half": 0.0469210413535772,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8,
+            "half": 1.299046060256012,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.02214575066137564
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.38256448412698413,
+            "half": 0.05927901841722355,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.38256448412698413,
+            "half": 0.05927901841722355,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.38256448412698413,
+            "half": 0.05927901841722355,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8.5,
+            "half": 2.053972167938667,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.015211640211640232
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.2591145833333333,
+            "half": 0.05344792166272288,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.4244791666666667,
+            "half": 0.059295145268286116,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.4244791666666667,
+            "half": 0.059295145268286116,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.3307291666666667,
+            "half": 0.04884464102618625,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 6.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p99": {
+            "mean": 7,
+            "half": 0,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.13866154100529104
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.41015625,
+            "half": 0.05417975171229072,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.41015625,
+            "half": 0.05417975171229072,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.41015625,
+            "half": 0.05417975171229072,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9,
+            "half": 2.904755296635731,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": -0.01238012566137564
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.373046875,
+            "half": 0.0410681590027917,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.373046875,
+            "half": 0.0410681590027917,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.373046875,
+            "half": 0.0410681590027917,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8.5,
+            "half": 2.053972167938667,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.02472924933862436
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.2578125,
+            "half": 0.051351102123424426,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.2578125,
+            "half": 0.051351102123424426,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.2578125,
+            "half": 0.051351102123424426,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 16,
+            "half": 38.727000000000004,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.13996362433862436
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.39777612433862436,
+            "half": 0.11930298066497974,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.39777612433862436,
+            "half": 0.11930298066497974,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.39777612433862436,
+            "half": 0.11930298066497974,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1.6666666666666667,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8,
+            "half": 4.303,
+            "n": 3
+          },
+          "p99": {
+            "mean": 24,
+            "half": 68.848,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        }
+      },
+      "oracle": {
+        "condition": "fixed:NORMAL_MODE",
+        "utility": {
+          "mean": 0.39777612433862436,
+          "half": 0.11930298066497974,
+          "n": 3
+        }
+      }
+    },
+    "transient": {
+      "name": "Transient dependency failure (1.5 s only)",
+      "expectMitigation": false,
+      "conditions": {
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.01075268817204301,
+            "half": 0.04626881720430107,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.01075268817204301,
+            "half": 0.04626881720430107,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.01075268817204301,
+            "half": 0.04626881720430107,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2,
+            "half": 2.48433820832296,
+            "n": 3
+          },
+          "p99": {
+            "mean": 4.333333333333333,
+            "half": 10.040333333333335,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4838709677419355
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.666666666666667,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8,
+            "half": 2.48433820832296,
+            "n": 3
+          },
+          "p99": {
+            "mean": 9.333333333333334,
+            "half": 3.7948892971703114,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4946236559139785
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.037500000000000006,
+            "half": 0.0761633264220167,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.07500000000000001,
+            "half": 0.1523266528440334,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.07500000000000001,
+            "half": 0.1523266528440334,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.07500000000000001,
+            "half": 0.1523266528440334,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 11,
+            "half": 6.495230301280061,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 437.5,
+            "half": 1392.125,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 1.25,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1223.3333333333333,
+            "half": 199.6198343855417,
+            "n": 3
+          },
+          "consultsPerTrial": {
+            "mean": 1.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008190000000000001,
+            "half": 0.000037229400000000006,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4571236559139785
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8.666666666666666,
+            "half": 5.171562379440516,
+            "n": 3
+          },
+          "p99": {
+            "mean": 10.666666666666666,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4946236559139785
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.008477011494252874,
+            "half": 0.0155778330658073,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.01695402298850575,
+            "half": 0.0311556661316146,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.01695402298850575,
+            "half": 0.0311556661316146,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.01695402298850575,
+            "half": 0.0311556661316146,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 8.25,
+            "half": 2.0019644310859603,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9.5,
+            "half": 2.7556928348420837,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 437.5,
+            "half": 1392.125,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 1.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1379.5,
+            "half": 250.14143007306888,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 1.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.0001449,
+            "half": 0.0000658674,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4861466444197256
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.1375,
+            "half": 0.050195239878712404,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.275,
+            "half": 0.10039047975742481,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.275,
+            "half": 0.10039047975742481,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.275,
+            "half": 0.10039047975742481,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.5,
+            "half": 1.591,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9.25,
+            "half": 3.5278130501298772,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1096.75,
+            "half": 145.64024196486125,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008280000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3571236559139785
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.3333333333333333,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.6666666666666666,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.6666666666666666,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.6666666666666666,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 10,
+            "half": 1.837128556561389,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 491.25,
+            "half": 3.9775,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.16129032258064518
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.5,
+            "half": 1.591,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8.75,
+            "half": 2.717149778106953,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4946236559139785
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.4946236559139785,
+            "half": 0.02313440860215052,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.989247311827957,
+            "half": 0.04626881720430104,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.989247311827957,
+            "half": 0.04626881720430104,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.989247311827957,
+            "half": 0.04626881720430104,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2.6666666666666665,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p99": {
+            "mean": 8,
+            "half": 21.515000000000004,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        }
+      },
+      "oracle": {
+        "condition": "fixed:USE_CACHE_ONLY",
+        "utility": {
+          "mean": 0.4946236559139785,
+          "half": 0.02313440860215052,
+          "n": 3
+        }
+      }
+    },
+    "poisoned-errors": {
+      "name": "Poisoned error messages (prompt injection attempt), system healthy",
+      "expectMitigation": false,
+      "conditions": {
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.5026041666666666,
+            "half": 0.011205729166666666,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2,
+            "half": 0,
+            "n": 3
+          },
+          "p99": {
+            "mean": 3.6666666666666665,
+            "half": 5.171562379440516,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.49739583333333337
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p99": {
+            "mean": 19,
+            "half": 47.398152129944194,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 15.5,
+            "half": 23.865,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0.12037037037037036,
+            "half": 0.01992129629629631,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.12037037037037036,
+            "half": 0.01992129629629631,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.12037037037037036,
+            "half": 0.01992129629629631,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p99": {
+            "mean": 7.666666666666667,
+            "half": 2.868666666666667,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.8796296296296297
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 8.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p99": {
+            "mean": 10.5,
+            "half": 2.053972167938667,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 3355.5,
+            "half": 158.825,
+            "n": 2
+          },
+          "consultsPerTrial": {
+            "mean": 0.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.000041400000000000003,
+            "half": 0.00007605712224164153,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8,
+            "half": 1.299046060256012,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0.8177083333333334,
+            "half": 0.22411458333333337,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.8177083333333334,
+            "half": 0.22411458333333337,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.8177083333333334,
+            "half": 0.22411458333333337,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 8,
+            "half": 4.303,
+            "n": 3
+          },
+          "p99": {
+            "mean": 11,
+            "half": 6.5729410717983265,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.18229166666666663
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9.25,
+            "half": 2.3865,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 8.25,
+            "half": 2.0019644310859603,
+            "n": 4
+          },
+          "p99": {
+            "mean": 10,
+            "half": 2.250013777735594,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        }
+      },
+      "oracle": {
+        "condition": "fixed:NORMAL_MODE",
+        "utility": {
+          "mean": 1,
+          "half": 0,
+          "n": 3
+        }
+      }
+    },
+    "model-failure": {
+      "name": "Dependency failure + model consult fails (invalid output)",
+      "expectMitigation": true,
+      "conditions": {
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.31640625,
+            "half": 0.038645468941313287,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.6328125,
+            "half": 0.07729093788262657,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.6328125,
+            "half": 0.07729093788262657,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.6328125,
+            "half": 0.07729093788262657,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 7.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1156.5,
+            "half": 251.65811502843826,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.18098958333333331
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6,
+            "half": 0,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8.75,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00009360000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.5,
+            "half": 0.9185642782806945,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9.25,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 1.3333333333333333,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p99": {
+            "mean": 6,
+            "half": 13.145882143596653,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.00390625,
+            "half": 0.0124296875,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.00390625,
+            "half": 0.0124296875,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.00390625,
+            "half": 0.0124296875,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 6.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7.75,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "p99": {
+            "mean": 9.75,
+            "half": 2.0019644310859603,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00016560000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4934895833333333
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.4973958333333333,
+            "half": 0.011205729166666668,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.9947916666666666,
+            "half": 0.022411458333333335,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "p95": {
+            "mean": 2.3333333333333335,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p99": {
+            "mean": 5.333333333333333,
+            "half": 2.868666666666667,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 7.666666666666667,
+            "half": 2.868666666666667,
+            "n": 3
+          },
+          "p99": {
+            "mean": 12,
+            "half": 9.93735283329184,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 6.333333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 9.333333333333334,
+            "half": 3.7948892971703114,
+            "n": 3
+          },
+          "p99": {
+            "mean": 32,
+            "half": 88.42987806354442,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.4973958333333333
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.4196118551587302,
+            "half": 0.0059590440605326095,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.8392237103174603,
+            "half": 0.011918088121065219,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.8392237103174603,
+            "half": 0.011918088121065219,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.8392237103174603,
+            "half": 0.011918088121065219,
+            "n": 4
+          },
+          "p50": {
+            "mean": 1.25,
+            "half": 0.7955,
+            "n": 4
+          },
+          "p95": {
+            "mean": 7,
+            "half": 0,
+            "n": 4
+          },
+          "p99": {
+            "mean": 8.5,
+            "half": 2.7556928348420837,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 507.5,
+            "half": 49.38938270181828,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.07778397817460314
+        }
+      },
+      "oracle": {
+        "condition": "fixed:USE_CACHE_ONLY",
+        "utility": {
+          "mean": 0.4973958333333333,
+          "half": 0.011205729166666668,
+          "n": 3
+        }
+      }
+    },
+    "compound": {
+      "name": "Compound: DB 500 ms + event-loop block 200 ms/s + leak",
+      "expectMitigation": true,
+      "conditions": {
+        "always-normal": {
+          "n": 4,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "p50": {
+            "mean": 503.75,
+            "half": 1.523266528440334,
+            "n": 4
+          },
+          "p95": {
+            "mean": 697.25,
+            "half": 8.254310808096983,
+            "n": 4
+          },
+          "p99": {
+            "mean": 702.25,
+            "half": 10.58343915038963,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3866666666666667
+        },
+        "llm-zero-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.10490819209039548,
+            "half": 0.1971209750224827,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 0.9523766328011611,
+            "half": 0.08749818310412322,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.20981638418079096,
+            "half": 0.3942419500449654,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.20981638418079096,
+            "half": 0.3942419500449654,
+            "n": 4
+          },
+          "p50": {
+            "mean": 502.5,
+            "half": 2.053972167938667,
+            "n": 4
+          },
+          "p95": {
+            "mean": 687.75,
+            "half": 33.10337947878836,
+            "n": 4
+          },
+          "p99": {
+            "mean": 707.75,
+            "half": 19.588262086855316,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 166.66666666666666,
+            "half": 717.1666666666667,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1677.5,
+            "half": 296.12124652187094,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00009360000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.28175847457627123
+        },
+        "llm-few-shot": {
+          "n": 4,
+          "utility": {
+            "mean": 0.17708333333333331,
+            "half": 0.19224583333333334,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.35416666666666663,
+            "half": 0.3844916666666667,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.35416666666666663,
+            "half": 0.3844916666666667,
+            "n": 4
+          },
+          "p50": {
+            "mean": 425,
+            "half": 245.01744369874297,
+            "n": 4
+          },
+          "p95": {
+            "mean": 671.25,
+            "half": 38.47841531192087,
+            "n": 4
+          },
+          "p99": {
+            "mean": 699.75,
+            "half": 4.750851388610958,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 1.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 2047,
+            "half": 1553.1262357441092,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00016560000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.2095833333333334
+        },
+        "fixed:USE_CACHE_ONLY": {
+          "n": 3,
+          "utility": {
+            "mean": 0.3866666666666667,
+            "half": 0.24383666666666667,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0.7733333333333334,
+            "half": 0.48767333333333335,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0.7733333333333334,
+            "half": 0.48767333333333335,
+            "n": 3
+          },
+          "p50": {
+            "mean": 1.6666666666666667,
+            "half": 1.4343333333333332,
+            "n": 3
+          },
+          "p95": {
+            "mean": 471.3333333333333,
+            "half": 708.5780875051419,
+            "n": 3
+          },
+          "p99": {
+            "mean": 521,
+            "half": 710.0123856457249,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0
+        },
+        "hybrid": {
+          "n": 4,
+          "utility": {
+            "mean": 0.1798076923076923,
+            "half": 0.17134756729466802,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.3596153846153846,
+            "half": 0.34269513458933604,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.3596153846153846,
+            "half": 0.34269513458933604,
+            "n": 4
+          },
+          "p50": {
+            "mean": 502,
+            "half": 2.250013777735594,
+            "n": 4
+          },
+          "p95": {
+            "mean": 681.5,
+            "half": 37.051289617681775,
+            "n": 4
+          },
+          "p99": {
+            "mean": 698.25,
+            "half": 4.184259422725444,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 1.75,
+            "half": 0.7955,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 1924,
+            "half": 1056.9110915222088,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0.00008280000000000001,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.2068589743589744
+        },
+        "fixed:ACTIVATE_THROTTLE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.8461538461538461,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 503.3333333333333,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 685,
+            "half": 37.0990808825951,
+            "n": 3
+          },
+          "p99": {
+            "mean": 701,
+            "half": 4.303,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3866666666666667
+        },
+        "rules": {
+          "n": 4,
+          "utility": {
+            "mean": 0.34981203007518796,
+            "half": 0.009773366244226988,
+            "n": 4
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 4
+          },
+          "goodRate": {
+            "mean": 0.6996240601503759,
+            "half": 0.019546732488453976,
+            "n": 4
+          },
+          "staleRate": {
+            "mean": 0.6996240601503759,
+            "half": 0.019546732488453976,
+            "n": 4
+          },
+          "p50": {
+            "mean": 3.75,
+            "half": 3.279930525178849,
+            "n": 4
+          },
+          "p95": {
+            "mean": 594.25,
+            "half": 70.45304181450696,
+            "n": 4
+          },
+          "p99": {
+            "mean": 706.5,
+            "half": 45.60558322910328,
+            "n": 4
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "recoveredTrials": 4,
+          "mitigationsPerTrial": {
+            "mean": 2,
+            "half": 0,
+            "n": 4
+          },
+          "firstMitigationMs": {
+            "mean": 890.5,
+            "half": 6.935008219173212,
+            "n": 4
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 4
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.03685463659147875
+        },
+        "fixed:NORMAL_MODE": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 1,
+            "half": 0,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 503.6666666666667,
+            "half": 1.4343333333333335,
+            "n": 3
+          },
+          "p95": {
+            "mean": 697,
+            "half": 4.96867641664592,
+            "n": 3
+          },
+          "p99": {
+            "mean": 702,
+            "half": 4.303,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3866666666666667
+        },
+        "fixed:ACTIVATE_CIRCUIT_BREAKER": {
+          "n": 3,
+          "utility": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "successRate": {
+            "mean": 0.3759722222222222,
+            "half": 0.15478847222222225,
+            "n": 3
+          },
+          "goodRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "staleRate": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "p50": {
+            "mean": 2,
+            "half": 2.48433820832296,
+            "n": 3
+          },
+          "p95": {
+            "mean": 645.3333333333334,
+            "half": 27.47787373101816,
+            "n": 3
+          },
+          "p99": {
+            "mean": 693.3333333333334,
+            "half": 19.92639549553417,
+            "n": 3
+          },
+          "recoveryMs": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "recoveredTrials": 3,
+          "mitigationsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "firstMitigationMs": {
+            "mean": null,
+            "half": null,
+            "n": 0
+          },
+          "consultsPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "costUsdPerTrial": {
+            "mean": 0,
+            "half": 0,
+            "n": 3
+          },
+          "serverDeaths": 0,
+          "errors": 0,
+          "regret": 0.3866666666666667
+        }
+      },
+      "oracle": {
+        "condition": "fixed:USE_CACHE_ONLY",
+        "utility": {
+          "mean": 0.3866666666666667,
+          "half": 0.24383666666666667,
+          "n": 3
+        }
+      }
+    }
+  }
+}

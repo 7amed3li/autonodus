@@ -1,0 +1,6 @@
+{"t":1798154275385,"fault":"store-slow","on":true,"leads":60000}
+{"t":1798154279991,"fault":"store-slow","on":false}
+{"t":1798154279999,"fault":"store-fail","on":true}
+{"t":1798154280051,"fault":"store-fail","on":false}
+{"t":1798154280054,"fault":"memory","on":true,"mbPerSec":8,"capMB":280}
+{"t":1798154290154,"fault":"memory","on":false}

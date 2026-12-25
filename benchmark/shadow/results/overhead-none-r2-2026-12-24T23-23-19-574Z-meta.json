@@ -1,0 +1,31 @@
+{
+  "kind": "overhead",
+  "arm": "none",
+  "rep": 2,
+  "t0": 1798154617106,
+  "t1": 1798154677107,
+  "loadavgEnd": [
+    0.58,
+    1,
+    1
+  ],
+  "outPrefix": "./benchmark/shadow/results/overhead-none-r2-2026-12-24T23-23-19-574Z",
+  "finalState": {
+    "arm": "none",
+    "pid": 6248,
+    "control": null,
+    "shadowMode": null,
+    "counters": {
+      "total": 741,
+      "reachedHandler": 741,
+      "cacheOnlySeen": 0,
+      "blocked429": 0,
+      "blocked503": 0,
+      "handler429": 1,
+      "handler503": 0
+    },
+    "heapUsedMB": 47.6,
+    "decisions": 0
+  },
+  "hostExitCode": 0
+}

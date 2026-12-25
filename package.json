@@ -1,0 +1,61 @@
+{
+  "name": "autonodus",
+  "version": "2.0.0",
+  "description": "Zero-dependency Node.js resilience middleware: measured mitigation and graceful degradation (circuit breaker, throttle, cache-only flag) with fixed rules by default and an optional constrained model strategy. Not self-healing; it sheds load, it does not fix root causes.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "autonodus-demo": "./demo/chaos-server.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/*.js",
+    "index.d.ts",
+    "demo/chaos-server.js",
+    "examples/*.mjs",
+    "examples/*.ts",
+    "examples/README.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "node",
+    "middleware",
+    "resilience",
+    "circuit-breaker",
+    "graceful-degradation",
+    "shadow-mode",
+    "zero-dependency",
+    "fault-injection",
+    "benchmark"
+  ],
+  "author": "Hamed Mohamed",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "check": "for f in src/*.js examples/*.mjs demo/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7amed3li/autonodus.git"
+  },
+  "homepage": "https://github.com/7amed3li/autonodus#readme",
+  "bugs": {
+    "url": "https://github.com/7amed3li/autonodus/issues"
+  }
+}
