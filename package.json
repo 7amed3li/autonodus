@@ -1,8 +1,9 @@
 {
   "name": "autonodus",
-  "version": "2.0.0",
-  "description": "Zero-dependency Node.js resilience middleware: measured mitigation and graceful degradation (circuit breaker, throttle, cache-only flag) with fixed rules by default and an optional constrained model strategy. Not self-healing; it sheds load, it does not fix root causes.",
+  "version": "2.0.1",
+  "description": "Node.js resilience middleware: circuit breaker, throttle and cache-only load shedding with shadow mode and a published fault-injection benchmark. Zero dependencies, rules by default. Mitigation and graceful degradation, not self-healing.",
   "type": "module",
+  "sideEffects": false,
   "main": "./src/index.js",
   "types": "./index.d.ts",
   "bin": {
@@ -29,14 +30,24 @@
   ],
   "keywords": [
     "node",
+    "nodejs",
     "middleware",
+    "express",
     "resilience",
     "circuit-breaker",
+    "circuit breaker",
+    "load-shedding",
     "graceful-degradation",
+    "fault-tolerance",
+    "rate-limiting",
+    "throttle",
+    "overload-protection",
+    "event-loop",
     "shadow-mode",
     "zero-dependency",
     "fault-injection",
-    "benchmark"
+    "benchmark",
+    "typescript"
   ],
   "author": "Hamed Mohamed",
   "license": "MIT",

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.1 (2026-12-27)
+
+Documentation and discoverability only; no runtime code changes.
+README restructured: install line and shadow-mode quick start first,
+badges, table of contents, when-to-use guidance, an honest comparison
+with opossum, cockatiel, and @fastify/under-pressure (including what
+autonodus deliberately does not implement: retry, backoff, bulkhead,
+per-call timeout, fallback), and an options/thresholds reference.
+Measurements and losses unchanged, including the failed false-positive
+criterion from the shadow trial. package.json: keyword-front
+description, added keywords (express, load-shedding, fault-tolerance,
+rate-limiting, circuit breaker, and related terms for implemented
+behavior only), `sideEffects: false`.
+
 ## 2.0.0 (2026-12-26)
 
 Measured rewrite of 1.0.1. Summary of everything below: proactive

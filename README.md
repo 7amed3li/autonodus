@@ -1,8 +1,14 @@
 # autonodus
 
-Zero-dependency resilience middleware for Node.js. It monitors runtime
-signals (heap pressure against an operator memory budget, event-loop delay
-and utilization, dependency error and slowness rates), chooses one
+[![npm version](https://img.shields.io/npm/v/autonodus.svg)](https://www.npmjs.com/package/autonodus)
+[![npm downloads](https://img.shields.io/npm/dm/autonodus.svg)](https://www.npmjs.com/package/autonodus)
+[![license](https://img.shields.io/npm/l/autonodus.svg)](LICENSE)
+[![node](https://img.shields.io/node/v/autonodus.svg)](https://www.npmjs.com/package/autonodus)
+[![types](https://img.shields.io/npm/types/autonodus.svg)](index.d.ts)
+
+Zero-dependency resilience middleware for Node.js (>= 18). It monitors
+runtime signals (heap pressure against an operator memory budget, event-loop
+delay and utilization, dependency error and slowness rates), chooses one
 constrained mitigation command, and applies it at runtime: circuit breaker,
 per-address throttle, or a cache-only flag your handlers honor. Every mode
 has a TTL and auto-reverts, and every decision is logged with its trigger,
@@ -14,12 +20,167 @@ dependencies. It sheds or redirects load while they last, and shedding load
 can itself harm legitimate traffic. Read the losses below before enabling
 anything beyond shadow mode.
 
+## Install
+
+```bash
+npm install autonodus
+```
+
+Try the chaos demo without installing anything into your project:
+
+```bash
+npx autonodus-demo
+```
+
+## Quick start: shadow mode first
+
+Start in shadow mode, with the default rules strategy, and read the
+would-be decisions before trusting it with actions. Shadow mode observes,
+computes, and logs the decision it would have taken, and applies nothing.
+
+```js
+import { createHealer } from 'autonodus';
+
+const healer = createHealer({
+  shadowMode: true,
+  memoryBudgetMB: 512, // heap budget from your container/old-space limit
+});
+app.use(healer.tracerMiddleware);
+app.use(healer.healerMiddleware);
+
+// Instrument dependencies explicitly. This is the trustworthy signal for
+// dependency failure and slowness detection.
+const query = healer.wrapDependency((sql) => db.query(sql));
+// or record manually: healer.recordDependency({ ok, latencyMs });
+
+// Later: what would it have done?
+console.log(healer.shadowDecisions());
+```
+
+Shadow with rules sends nothing anywhere and costs only monitoring. Shadow
+with a model strategy still consults the model to compute would-be
+decisions: it pays per consult (rate-limited, deduped) and sends sanitized
+numeric snapshots to the provider. Evaluate rules in shadow first.
+
+When the shadow log looks sane on your traffic, drop `shadowMode`. The
+default strategy is `rules` and needs no API key. Cache-only is a flag
+(`req.autonodus.cacheOnly`); your handlers must implement serving from
+cache. Without handler support it does nothing, and breaker-dominated
+shedding can make a slow dependency worse, as measured below.
+
+The middleware signature is Express-style `(req, res, next)` on raw Node
+request/response objects, so it also works with native `node:http`.
+Examples for Express, Fastify (via `request.raw`/`reply.raw` in an
+`onRequest` hook), and NestJS (Express platform) are in `examples/`. The
+Express wiring was smoke-tested against a real Express 5.3.0 install; the
+Fastify and NestJS examples were not run against real installs and are
+wiring patterns to verify, as `examples/README.md` states. The core
+package has zero dependencies either way, and there is no dedicated
+Fastify plugin.
+
+Model strategies are opt-in and need a key or a custom consult function:
+
+```js
+createHealer({ strategy: 'hybrid', geminiApiKey: process.env.GEMINI_KEY });
+```
+
+## Contents
+
+- [When to use this, and when not](#when-to-use-this-and-when-not)
+- [How it compares](#how-it-compares)
+- [Options reference](#options-reference)
+- [What the measurements say](#what-the-measurements-say)
+- [Safety limits](#safety-limits-when-not-to-use-this)
+- [Reproduce the numbers](#reproduce-the-numbers)
+- [License](#license)
+
+## When to use this, and when not
+
+Use it when you run a small Node.js service with no SRE team and want a
+measured, reversible way to shed load under memory pressure, event-loop
+saturation, or a failing or slowing dependency, starting in shadow mode so
+you see the would-be decisions on your own traffic first.
+
+Do not use it as your only protection, and not as sole protection for
+payments, auth, or safety-critical paths. It sheds load; it does not
+guarantee correctness, and it does not repair root causes. Nobody is known
+to run it in production yet. If you trial it in shadow mode, a report of
+the would-be decisions and false positives is the most useful thing you
+can send back (see [Safety limits](#safety-limits-when-not-to-use-this)).
+
+## How it compares
+
+Honest positioning, because every evaluator asks. The mature libraries
+below are widely adopted and battle-tested; autonodus is new, and its
+claim is narrower: runtime signals choose among three load-shedding
+actions, shadow mode first, with a published fault-injection benchmark
+that includes its own losses.
+
+| | autonodus | opossum | cockatiel | @fastify/under-pressure |
+|---|---|---|---|---|
+| Main job | Load shedding chosen from runtime signals: circuit breaker, throttle, cache-only flag | Circuit breaker around function calls | Resilience policies you compose per call site (retry, circuit breaker, bulkhead, timeout, fallback) | Load shedding for Fastify based on event-loop delay, heap, and RSS thresholds |
+| Who decides | Fixed rules by default; optional constrained model under ambiguity, behind a corroboration gate | Your error/timeout thresholds per breaker | Your policy configuration per call site | Your thresholds; sheds with 503 past them |
+| Shadow mode | Yes: logs would-be decisions, applies nothing, attack-tested | No | No | No |
+| Dependencies | Zero | Zero | Zero | Fastify plugin |
+| Node versions | >= 18 | Current release: ^22, ^24, or ^26 | Current release: >= 22 | Fastify ecosystem |
+| Maturity | New (2.0.0, Dec 2026), no known production users | Mature, widely adopted since 2016 | Mature, widely adopted since 2019 | Mature within Fastify |
+
+What autonodus deliberately does not implement: retry, backoff, bulkhead,
+per-call timeout, and fallback policies. If you need those, cockatiel is
+the right tool. If you need a proven circuit breaker around individual
+calls, opossum is the right tool. If you are on Fastify and only need
+threshold shedding, under-pressure is simpler. Autonodus is for the case
+where you want the process itself watched (memory budget, event loop,
+dependency health) and one constrained, TTL-bounded, logged mitigation
+chosen for you, evaluated in shadow mode before it ever acts.
+
+## Options reference
+
+`createHealer(options)` returns a healer with `tracerMiddleware`,
+`healerMiddleware`, `wrapDependency(fn)`, `recordDependency({ ok,
+latencyMs })`, `shadowDecisions()`, `decisionLog`, `controlPlane`,
+`sensor`, `monitor`, and `dispose()`. Full types ship in `index.d.ts`.
+
+Common options:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `shadowMode` | `false` | Observe only: log would-be decisions, apply nothing on any path. Start here. |
+| `strategy` | `'rules'` | Decision strategy. `'rules'` is the measured default and needs no key. `'hybrid'` lets a model decide only under ambiguity, with rules fallback and a corroboration gate. Other names exist for research reproduction. |
+| `memoryBudgetMB` | derived | Heap budget pressure is measured against. Set it from your container or old-space limit; derived from `--max-old-space-size` when present. |
+| `dependencySlowMs` | `400` | Latency at or above which a dependency sample counts as slow. Set above your dependency's normal p95. |
+| `throttleRps` | `10` | Per-address request rate while throttle mode is active. Buckets are per socket address, never `X-Forwarded-For`. |
+| `modeTtlMs` | `60000` | How long an applied mitigation mode lasts before it auto-reverts. |
+| `recoveryTimeout` | `30000` | Circuit breaker open duration before a probe is allowed. |
+| `probeTimeoutMs` | `10000` | Timeout for the half-open probe. |
+| `monitorIntervalMs` | `1000` | Background monitor tick. |
+| `handleProcessErrors` | `true` | Capture `uncaughtException` / `unhandledRejection` as signals. Continuing after `uncaughtException` is unsafe per Node.js docs; disable if you prefer crash-and-restart. |
+| `exitOnCrashLoop` | `false` | Opt-in process exit when crashes loop past the threshold. |
+| `geminiApiKey` | none | Only for model strategies. Rules never need a key and send nothing anywhere. |
+| `maxConsultsPerMinute` | `6` | Rate limit on model consults. |
+| `onDecision` | none | Callback per decision-log entry. Throwing callbacks cannot crash the host. |
+| `thresholds` | see below | Overrides for the rules thresholds. |
+
+Default thresholds (`DEFAULT_THRESHOLDS`, exported):
+
+| Threshold | Default | Fires |
+|---|---|---|
+| `memoryWarn` | `0.80` | Throttle at 80% of the memory budget |
+| `memoryBreaker` | `0.85` | Circuit breaker at 85% of the memory budget |
+| `eventLoopThrottle` | `0.90` | Event-loop utilization bar; needs delay corroboration (below) |
+| `eventLoopDelayThrottleMs` | `250` | Event-loop delay p95 that throttles on its own |
+| `eventLoopDelayCorroborationMs` | `100` | Delay p95 that corroborates a utilization signal |
+| `dependencyErrorCache` | `0.50` | Long-window dependency error rate for cache-only |
+| `dependencyRecentErrorCache` | `0.65` | Recent-slice error rate for cache-only |
+| `dependencySlowRateCache` | `0.50` | Recent slow-sample share for cache-only |
+| `dependencyDegradedRateCache` | `0.50` | Recent failed-or-slow share for cache-only |
+
+## What the measurements say
+
 Version 2.0.0 is a measured rewrite of the published 1.0.1 (see
 CHANGELOG.md). The 1.0.1 README claimed things its code did not do. This
 README claims only what the benchmark, the shadow trial, and the test suite
 in this repository measured, and states the losses next to the wins.
-
-## What the measurements say
 
 Full numbers, confidence intervals, raw data, and protocol:
 [RESULTS.md](RESULTS.md), [TRUST.md](TRUST.md), `benchmark/`,
@@ -140,57 +301,6 @@ Losses from the same trial, stated plainly:
   about 48% of routes touched the store). That loss stands for
   uninstrumented services: instrument dependencies, or do not claim
   dependency protection.
-
-## Use
-
-Start in shadow mode, with the default rules strategy, and read the
-would-be decisions before trusting it with actions:
-
-```js
-import { createHealer } from 'autonodus';
-
-const healer = createHealer({
-  shadowMode: true,
-  memoryBudgetMB: 512, // heap budget from your container/old-space limit
-});
-app.use(healer.tracerMiddleware);
-app.use(healer.healerMiddleware);
-
-// Instrument dependencies explicitly. This is the trustworthy signal for
-// dependency failure and slowness detection.
-const query = healer.wrapDependency((sql) => db.query(sql));
-// or record manually: healer.recordDependency({ ok, latencyMs });
-
-// Later: what would it have done?
-console.log(healer.shadowDecisions());
-```
-
-Shadow with rules sends nothing anywhere and costs only monitoring. Shadow
-with a model strategy still consults the model to compute would-be
-decisions: it pays per consult (rate-limited, deduped) and sends sanitized
-numeric snapshots to the provider. Evaluate rules in shadow first.
-
-When the shadow log looks sane on your traffic, drop `shadowMode`. The
-default strategy is `rules` and needs no API key. Cache-only is a flag
-(`req.autonodus.cacheOnly`); your handlers must implement serving from
-cache. Without handler support it does nothing, and breaker-dominated
-shedding can make a slow dependency worse, as measured above.
-
-The middleware signature is Express-style `(req, res, next)` on raw Node
-request/response objects, so it also works with native `node:http`.
-Examples for Express, Fastify (via `request.raw`/`reply.raw` in an
-`onRequest` hook), and NestJS (Express platform) are in `examples/`. The
-Express wiring was smoke-tested against a real Express 5.3.0 install; the
-Fastify and NestJS examples were not run against real installs and are
-wiring patterns to verify, as `examples/README.md` states. The core
-package has zero dependencies either way, and there is no dedicated
-Fastify plugin.
-
-Model strategies are opt-in and need a key or a custom consult function:
-
-```js
-createHealer({ strategy: 'hybrid', geminiApiKey: process.env.GEMINI_KEY });
-```
 
 ## Safety limits: when not to use this
 
